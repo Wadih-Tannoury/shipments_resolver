@@ -59,7 +59,34 @@ Viewer** on the `til` dataset is enough.
    means something else is holding the shipment on purpose, so it is reported rather than
    touched.
 
-3. For a row with `hold_exchange_process = true`, clears the hold exactly the way
+3. Asks Kibo what the shipment is now, before anything is written:
+
+   ```
+   GET https://t{tenantId}.{host}/api/commerce/shipments?filter=orderNumber=={order}
+   GET https://t{tenantId}.{host}/api/commerce/shipments?filter=externalOrderId=={order}
+   x-vol-tenant: {tenantId}
+   ```
+
+   The Shipment API is queried by order, not by shipmentNumber, so the shipment is picked
+   out of the answer on its own `shipmentNumber`. The monitoring table's order column holds
+   a Kibo `orderNumber` on some tenants and an `externalOrderId` on others, so both filters
+   are tried, the likelier one first: an `orderNumber` is always digits, an `externalOrderId`
+   such as `PJ-EU-01026593` never is. A filter that matches no order at all proves nothing
+   about the shipment, so the other one is still tried. The answer is HAL, so the shipments
+   are read from `_embedded.shipments`.
+
+   A shipment that has already reached a terminal status — `REASSIGNED`, `CANCELED` or
+   `FULFILLED` — is past reassigning, so **no action is performed**: it is reported as
+   `skipped_not_reassignable` with its status in the CSV, and counts as a success. Kibo
+   answers a reassign on one of these with `HTTP 409 Shipment action [reassign] isn't
+   applicable to shipment <n>`, which spends a write call and reads as a failure when in
+   fact there was nothing left to do. A shipment that is on none of the orders that came
+   back is reported as `status_not_found` and is not reassigned either, because its status
+   could not be confirmed.
+
+   `--skip-status-check` restores the old behaviour of calling `/reassigned` regardless.
+
+4. For a row with `hold_exchange_process = true`, clears the hold exactly the way
    `release_held_exchange_shipments.py` does:
 
    ```
@@ -73,7 +100,7 @@ Viewer** on the `til` dataset is enough.
    If this call fails, the shipment is reported as `release_failed` and **not** reassigned,
    so the next run picks it up again.
 
-4. Reassigns the shipment to the location it is already on:
+5. Reassigns the shipment to the location it is already on:
 
    ```
    PUT https://t{tenantId}-s{siteId}.{host}/api/commerce/shipments/{shipmentNumber}/reassigned
@@ -150,10 +177,14 @@ artifact, plus a table in the job summary. The `action` column says what happene
 | `would_reassign` | Dry run only |
 | `release_failed` | The exchange hold would not clear, so nothing was reassigned |
 | `reassign_failed` | The reassign call failed |
+| `skipped_not_reassignable` | Already `REASSIGNED`, `CANCELED` or `FULFILLED`, so nothing was done |
+| `status_not_found` | The shipment was on none of the orders Kibo returned, so its status could not be confirmed and nothing was done |
+| `status_check_failed` | The status could not be read, so nothing was reassigned |
 | `hold_process_true` | Left alone because `hold_process` is true |
 | `incomplete_row` | The monitoring table row has no shipment number, tenant, site or location |
 
-The `released` column says whether the exchange hold was cleared first.
+The `released` column says whether the exchange hold was cleared first, and
+`shipment_status` holds the status Kibo reported before anything was written.
 
 Exit codes: `0` nothing failed, `2` at least one shipment failed, `1` a configuration or
 credentials problem stopped the run.
