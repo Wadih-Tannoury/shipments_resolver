@@ -25,16 +25,23 @@ Pipeline
 
 3. Ask Kibo what the shipment is now, and reassign only what still can be:
 
+       GET https://t{tenantId}.{host}/api/commerce/shipments?filter=orderNumber=={orderNumber}
        GET https://t{tenantId}.{host}/api/commerce/shipments?filter=externalOrderId=={orderNumber}
 
    The Shipment API is queried by order, not by shipmentNumber, so the shipment
-   is picked out of what comes back on its own shipmentNumber. A shipment whose
+   is picked out of what comes back on its own shipmentNumber. The monitoring
+   table's order column holds a Kibo orderNumber on some tenants and an
+   externalOrderId on others, so both filters are tried, the likelier one
+   first; a filter that matches no order at all proves nothing. A shipment whose
    shipmentStatus is REASSIGNED, CANCELED or FULFILLED is past reassigning:
    Kibo answers the PUT with HTTP 409 "Shipment action [reassign] isn't
    applicable to shipment <n>", which spends a write call and reads as an error
    when in fact there was simply nothing left to do. Those are reported as
-   `skipped_not_reassignable`, with the status in the CSV. --skip-status-check
-   restores the old behaviour of calling /reassigned regardless.
+   `skipped_not_reassignable`, with the status in the CSV. A shipment that is
+   on none of the orders that came back is reported as `status_not_found` and
+   is not reassigned either: its status could not be confirmed, and Kibo would
+   answer the PUT with 409 or 404. --skip-status-check restores the old
+   behaviour of calling /reassigned regardless.
 
 4. Release the exchange hold, exactly as release_held_exchange_shipments.py does:
 
@@ -170,17 +177,29 @@ def shipments_in_payload(payload: Any) -> List[Dict[str, Any]]:
     """
     The shipments in a getShipments response, whatever shape it arrives in.
 
-    A filtered query answers with {"items": [...]}; a single shipment can come
-    back bare. Anything else yields nothing rather than a guess.
+    The Shipment API answers with HAL, so the list sits under
+    _embedded.shipments and NOT at the top level: reading only the top level
+    makes every order look empty, the shipment look absent and a terminal
+    status look unknown. The flatter shapes are kept as fallbacks, and a single
+    shipment can come back bare. Anything else yields nothing rather than a
+    guess. This mirrors shipments_in_response in
+    PICKED_event_simulator_glafayette.py.
     """
-    if isinstance(payload, dict):
-        items = payload.get("items")
-        if isinstance(items, list):
-            return [item for item in items if isinstance(item, dict)]
-        return [payload] if payload.get("shipmentNumber") is not None else []
     if isinstance(payload, list):
         return [item for item in payload if isinstance(item, dict)]
-    return []
+    if not isinstance(payload, dict):
+        return []
+    embedded = payload.get("_embedded")
+    if isinstance(embedded, dict):
+        for key in ("shipments", "items"):
+            value = embedded.get(key)
+            if isinstance(value, list):
+                return [item for item in value if isinstance(item, dict)]
+    for key in ("shipments", "items"):
+        value = payload.get(key)
+        if isinstance(value, list):
+            return [item for item in value if isinstance(item, dict)]
+    return [payload] if payload.get("shipmentNumber") is not None else []
 
 
 def is_true(value: Any) -> bool:
@@ -277,6 +296,19 @@ def resolve_column(
 # Kibo answers a reassign on one of these with HTTP 409 and the shipment is
 # left exactly as it was, so the call buys nothing and costs a write.
 NOT_REASSIGNABLE_STATUSES = ("REASSIGNED", "CANCELED", "FULFILLED")
+
+# getShipments is filtered on the order. The monitoring table's order column
+# holds a Kibo orderNumber on some tenants and an externalOrderId on others, so
+# both are tried, the likelier one first: orderNumber is always digits, an
+# externalOrderId (PJ-EU-01026593) never is.
+ORDER_FILTER_FIELDS = ("externalOrderId", "orderNumber")
+
+
+def order_filter_fields(order_number: str) -> Tuple[str, ...]:
+    """The getShipments filter fields to try for this order value, best first."""
+    if clean(order_number).isdigit():
+        return ("orderNumber", "externalOrderId")
+    return ORDER_FILTER_FIELDS
 
 
 @dataclass
@@ -564,8 +596,8 @@ class KiboClient:
             f"/api/commerce/shipments/{quote(shipment_number, safe='')}/data?merge=true"
         )
 
-    def shipments_url(self, tenant_id: str, external_order_id: str) -> str:
-        filter_value = quote(f"externalOrderId=={clean(external_order_id)}", safe="=")
+    def shipments_url(self, tenant_id: str, filter_field: str, order_value: str) -> str:
+        filter_value = quote(f"{filter_field}=={clean(order_value)}", safe="=")
         return (
             f"https://t{clean(tenant_id)}.{self.host}"
             f"/api/commerce/shipments?filter={filter_value}&pageSize=200"
@@ -573,34 +605,53 @@ class KiboClient:
 
     def shipment_status(
         self, shipment: "Shipment", max_retries: int, correlation_id: str
-    ) -> Tuple[str, str]:
+    ) -> Tuple[str, str, str]:
         """
         The shipment's current shipmentStatus, read before anything is written.
 
-        Returns (status, error). No site header, the same as the cancellation
-        worker's getShipments call. An empty status with no error means the
-        order was read and this shipment was not among its shipments.
+        Returns (status, matched_by, error). No site header, the same as the
+        cancellation worker's getShipments call.
+
+        getShipments is queried on the order rather than on the shipmentNumber,
+        and the monitoring table's order column holds a Kibo orderNumber on
+        some tenants and an externalOrderId on others, so both filters are
+        tried. A filter that matches no order at all says nothing about the
+        shipment: answering "not found" from it would send a reassign Kibo is
+        about to refuse. An empty status with no error means every filter was
+        read and this shipment was on none of the orders they returned.
         """
         if not shipment.order_number:
-            return "", "no order number to query getShipments with"
-        url = self.shipments_url(shipment.tenant_id, shipment.order_number)
-        response, error = self.request(
-            "GET", url, shipment.tenant_id, "",
-            max_retries=max_retries, correlation_id=correlation_id,
-        )
-        if response is None:
-            return "", error
-        if not (200 <= response.status_code < 300):
-            return "", f"HTTP {response.status_code}: {excerpt_of(response, 300)}"
-        try:
-            payload = response.json()
-        except ValueError:
-            return "", "The getShipments response was not JSON."
+            return "", "", "no order number to query getShipments with"
         wanted = clean(shipment.shipment_number)
-        for item in shipments_in_payload(payload):
-            if clean(item.get("shipmentNumber")) == wanted:
-                return clean(item.get("shipmentStatus")).upper(), ""
-        return "", ""
+        last_error = ""
+        matched_by = ""
+        for field in order_filter_fields(shipment.order_number):
+            url = self.shipments_url(shipment.tenant_id, field, shipment.order_number)
+            response, error = self.request(
+                "GET", url, shipment.tenant_id, "",
+                max_retries=max_retries, correlation_id=correlation_id,
+            )
+            if response is None:
+                last_error = error
+                continue
+            if not (200 <= response.status_code < 300):
+                last_error = f"HTTP {response.status_code}: {excerpt_of(response, 300)}"
+                continue
+            try:
+                payload = response.json()
+            except ValueError:
+                last_error = "The getShipments response was not JSON."
+                continue
+            items = list(shipments_in_payload(payload))
+            if not items:
+                # This filter matched no order. The other one still might.
+                continue
+            matched_by = field
+            for item in items:
+                if clean(item.get("shipmentNumber")) == wanted:
+                    return clean(item.get("shipmentStatus")).upper(), field, ""
+        # Every filter was tried. Report an error only if none of them was read.
+        return "", matched_by, "" if matched_by else last_error
 
     def reassign_url(self, tenant_id: str, site_id: str, shipment_number: str) -> str:
         return (
@@ -682,6 +733,8 @@ def write_job_summary(shipments: Sequence[Shipment], rows_read: int, dry_run: bo
         f"- Shipments to reassign: **{len(eligible)}**",
         f"- Exchange hold released first: **{len(released)}**",
         f"- Reassigned: **{len(reassigned)}**",
+        f"- Already in a final status: **{sum(1 for s in eligible if s.action == 'skipped_not_reassignable')}**",
+        f"- Not found on their order: **{sum(1 for s in eligible if s.action == 'status_not_found')}**",
         f"- With an error: **{len(failed)}**",
         f"- Left alone (hold_process true): **{len(held)}**",
         f"- Incomplete rows: **{len(incomplete)}**",
@@ -806,7 +859,7 @@ def main() -> int:
         # dry run too — a dry run that reports a reassign Kibo would refuse is
         # worse than no dry run at all.
         if not args.skip_status_check:
-            status, status_error = kibo.shipment_status(
+            status, matched_by, status_error = kibo.shipment_status(
                 shipment, args.max_retries, shipment.correlation_id
             )
             shipment.shipment_status = status
@@ -822,7 +875,19 @@ def main() -> int:
                 shipment.response_excerpt = f"shipmentStatus={status}"
                 log(f"    shipmentStatus={status}, nothing left to reassign")
                 continue
-            log(f"    shipmentStatus={status or '(not found on the order)'}")
+            if not status:
+                # The shipment is on none of the orders getShipments returned.
+                # A reassign would be answered with 409 or 404, so it is not
+                # sent: the row is reported for someone to look at instead.
+                shipment.action = "status_not_found"
+                shipment.error = (
+                    f"shipmentNumber {shipment.shipment_number} is not among the shipments of "
+                    f"order {shipment.order_number}; not reassigned because its status could "
+                    f"not be confirmed."
+                )
+                warn(f"    {shipment.error}")
+                continue
+            log(f"    shipmentStatus={status} (matched on {matched_by})")
 
         if args.dry_run:
             if shipment.needs_release:
@@ -892,6 +957,7 @@ def main() -> int:
         f"{sum(1 for s in eligible if s.action == 'reassigned')} reassigned, "
         f"{sum(1 for s in eligible if s.action == 'skipped_not_reassignable')} "
         f"already in a final status, "
+        f"{sum(1 for s in eligible if s.action == 'status_not_found')} not found on their order, "
         f"{len(failures)} with an error, {len(held)} left alone, "
         f"{len(incomplete)} incomplete rows."
     )
