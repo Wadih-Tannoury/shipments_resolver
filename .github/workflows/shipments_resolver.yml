@@ -5,13 +5,7 @@ name: Shipments resolver
 #   release-held-exchange : release_held_exchange_shipments.py  (runs daily, see schedule)
 #   fulfill-gxo           : fulfill_gxo_shipments.py            (manual only)
 #   reassign-blocked      : reassign_blocked_shipments.py       (manual only)
-#   cancel-cancelled      : cancel_cancelled_shipments.py       SWITCHED OFF
 #   simulate-picked-gl    : PICKED_event_simulator_glafayette.py  (manual only)
-#
-# cancel-cancelled is off: it is not in the `scripts` dropdown, `all` does not include
-# it, and its job never runs. The job below is kept, ready to go, so turning it back on
-# is two edits: put `- cancel-cancelled` back in the dropdown options and restore the
-# job's `if:` condition to the one commented out above it.
 #
 # The schedule runs only release-held-exchange. To put another script on the schedule,
 # add it to the `if:` condition of its job below.
@@ -73,34 +67,6 @@ on:
         description: "fulfill-gxo: shipmentStatus to keep in oms_active_shipments (empty = no filter)"
         type: string
         default: "READY"
-      cancel_oms_status:
-        description: "cancel-cancelled: shipmentStatus to keep in oms_active_shipments (empty = no filter)"
-        type: string
-        default: "READY"
-      allowed_sixth_characters:
-        description: "cancel-cancelled: optional filter, only act when the generation letter (6th character) is one of these (empty = every generation, the default)"
-        type: string
-        default: ""
-      cancel_target_statuses:
-        description: "cancel-cancelled: shipmentStatus a shipment of the order must have to be cancelled"
-        type: string
-        default: "BACKORDER,CUSTOMER_CARE"
-      mark_cancelled_on_kibo:
-        description: "cancel-cancelled: set cancelled_on_kibo = true in orders_cancellation_table after a successful cancellation"
-        type: boolean
-        default: true
-      cancel_extra_args:
-        description: "cancel-cancelled: extra flags passed straight to the script, e.g. --on-multiple-cancel-targets newest --no-require-latest-cancelled"
-        type: string
-        default: ""
-      product_match:
-        description: "cancel-cancelled: how 'the same items' is decided between the CANCELLED event, the Kibo shipment and shipment_items"
-        type: choice
-        options:
-          - exact
-          - overlap
-          - any
-        default: exact
       location_column:
         description: "reassign-blocked: monitoring table column holding the fulfillment location CODE (empty = auto-detect)"
         type: string
@@ -245,77 +211,6 @@ jobs:
         with:
           name: fulfill-gxo-shipments-results
           path: fulfill_gxo_shipments_results.csv
-          if-no-files-found: warn
-          retention-days: 30
-
-  cancel-cancelled:
-    name: Cancel cancelled shipments in Kibo${{ inputs.dry_run && ' (dry run)' || '' }}
-    # SWITCHED OFF. This job never runs, not on the schedule and not on a manual run,
-    # whatever `scripts` is set to — `cancel-cancelled` is not even in the dropdown.
-    # To turn it back on, put `- cancel-cancelled` back in the options of the `scripts`
-    # input and restore the condition below:
-    #
-    #   if: >-
-    #     inputs.scripts == 'cancel-cancelled'
-    #     || inputs.scripts == 'all'
-    #
-    if: false
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements.txt
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Run
-        env:
-          BI_BIGQUERY_CREDS: ${{ secrets.BI_BIGQUERY_CREDS }}
-          TIL_BIGQUERY_CREDS: ${{ secrets.TIL_BIGQUERY_CREDS }}
-          KIBO_API_CREDS: ${{ secrets.KIBO_API_CREDS }}
-          INPUT_OMS_STATUS: ${{ inputs.cancel_oms_status }}
-          INPUT_CANCEL_TARGET_STATUSES: ${{ inputs.cancel_target_statuses || 'BACKORDER,CUSTOMER_CARE' }}
-          INPUT_MARK_CANCELLED: ${{ inputs.mark_cancelled_on_kibo }}
-          INPUT_ALLOWED_SIXTH: ${{ inputs.allowed_sixth_characters }}
-          INPUT_PRODUCT_MATCH: ${{ inputs.product_match || 'exact' }}
-          INPUT_CANCEL_EXTRA_ARGS: ${{ inputs.cancel_extra_args }}
-          INPUT_HOST: ${{ inputs.kibo_host || 'tp3.mozu.com' }}
-          INPUT_LIMIT: ${{ inputs.limit || '0' }}
-          INPUT_NUMBERS: ${{ inputs.numbers }}
-          INPUT_DRY_RUN: ${{ inputs.dry_run }}
-        run: |
-          DRY_RUN_FLAG=""
-          if [ "$INPUT_DRY_RUN" = "true" ]; then DRY_RUN_FLAG="--dry-run"; fi
-          MARK_FLAG=""
-          if [ "$INPUT_MARK_CANCELLED" = "false" ]; then MARK_FLAG="--no-mark-cancelled"; fi
-          python cancel_cancelled_shipments.py \
-            $DRY_RUN_FLAG \
-            $MARK_FLAG \
-            --oms-status "$INPUT_OMS_STATUS" \
-            --cancel-target-statuses "$INPUT_CANCEL_TARGET_STATUSES" \
-            --product-match "$INPUT_PRODUCT_MATCH" \
-            --allowed-sixth-characters "$INPUT_ALLOWED_SIXTH" \
-            --host "$INPUT_HOST" \
-            --limit "$INPUT_LIMIT" \
-            --shipment-order-numbers "$INPUT_NUMBERS" \
-            --output "cancel_cancelled_shipments_results.csv" \
-            $INPUT_CANCEL_EXTRA_ARGS
-
-      - name: Upload the results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: cancel-cancelled-shipments-results
-          path: cancel_cancelled_shipments_results.csv
           if-no-files-found: warn
           retention-days: 30
 
