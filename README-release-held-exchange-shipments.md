@@ -1,6 +1,6 @@
 # Release shipments held with exchange
 
-Daily GitHub Actions workflow that clears the exchange hold on Kibo shipments whose
+GitHub Actions workflow that clears the exchange hold on Kibo shipments whose
 `shipment.itemscanceled` event came back with `Shipment held with exchange`, then flags
 those events in BigQuery so they get reprocessed.
 
@@ -14,6 +14,11 @@ requirements.txt
 
 `shipments-resolver.yml` is the single workflow for every script in the repository; this
 one is the `release-held-exchange` job inside it.
+
+> **Disabled.** This job no longer runs on a schedule and is excluded from the `all`
+> option. It runs only when `release-held-exchange` is picked by name from the
+> workflow's manual dispatch menu. To re-enable it in `all`, add
+> `|| inputs.scripts == 'all'` back to the job's `if:` condition.
 
 ## Repository secrets
 
@@ -42,7 +47,7 @@ The service account needs BigQuery **Job User** on the project and **Data Editor
    ORDER BY eventTimestamp DESC
    ```
 
-   By default rows already flagged `toBeReprocessed` are left out, so a daily run does not
+   By default rows already flagged `toBeReprocessed` are left out, so a repeat run does not
    keep re-sending yesterday's shipments. Pass `--include-already-marked` to process them
    anyway.
 
@@ -154,13 +159,13 @@ cached per `tenantId`, refreshed on 401, with backoff on 429/5xx.
 
 ## Running it
 
-It runs on its own every day at **06:00 UTC**, which is the only script the schedule
-triggers. For a manual run: Actions → **Shipments resolver** → Run workflow, with
-`scripts` set to `release-held-exchange` (or `both`).
+It does not run on its own. Run it from Actions → **Shipments resolver** → Run workflow,
+with `scripts` set to `release-held-exchange`. The `all` option deliberately skips this
+job.
 
 | Input | Default | Notes |
 | --- | --- | --- |
-| `scripts` | `release-held-exchange` | Set to `both` to also run the GXO script |
+| `scripts` | `all` | Must be set to `release-held-exchange`; `all` skips this job |
 | `dry_run` | `false` | Reads each shipment and reports everything, but writes nothing to Kibo and runs no update |
 | `numbers` | empty | Comma separated `orderNumber`s to restrict the run |
 | `limit` | `0` | Cap on the number of events (0 = no limit) |
@@ -196,7 +201,7 @@ correlation id sent as `x-vol-correlation`, and whether the event was flagged. T
 action is `released`, `would_release`, `backfill_failed`, `read_failed`,
 `release_failed`, `retry_limit_reached` or `skipped`. A condensed table also goes to the job summary. The job exits with code
 2 when any shipment failed or the update could not be applied; reaching the retry limit is
-not counted as a failure, so a permanently stuck order does not turn every daily run red.
+not counted as a failure, so a permanently stuck order does not turn every run red.
 
 ## Notes
 
@@ -207,6 +212,6 @@ not counted as a failure, so a permanently stuck order does not turn every daily
   reports the missing column rather than failing silently.
 - BigQuery cannot run DML against rows still in the streaming buffer (roughly the last 30
   minutes of inserts). Such an event simply stays unflagged and is picked up by the next
-  daily run.
-- `concurrency` is shared by every job in `shipments-resolver.yml`, so a manual run during
-  the scheduled one queues instead of double-sending.
+  run.
+- `concurrency` is shared by every job in `shipments-resolver.yml`, so a second run queues
+  behind the first instead of double-sending.
