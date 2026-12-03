@@ -2,19 +2,19 @@ name: Shipments resolver
 
 # One workflow for every script in this repository.
 #
-#   release-held-exchange : release_held_exchange_shipments.py  (runs daily, see schedule)
+#   release-held-exchange : release_held_exchange_shipments.py  (DISABLED, explicit selection only)
 #   fulfill-gxo           : fulfill_gxo_shipments.py            (manual only)
 #   reassign-blocked      : reassign_blocked_shipments.py       (manual only)
 #   simulate-picked-gl    : PICKED_event_simulator_glafayette.py  (manual only)
 #
-# The schedule runs only release-held-exchange. To put another script on the schedule,
-# add it to the `if:` condition of its job below.
+# No script is on a schedule. release-held-exchange is disabled: it is skipped by the
+# `all` option and runs only when picked by name from the dispatch menu.
 
 on:
   workflow_dispatch:
     inputs:
       scripts:
-        description: "Which script(s) to run"
+        description: "Which script(s) to run (release-held-exchange is disabled: it is excluded from 'all')"
         type: choice
         options:
           - release-held-exchange
@@ -98,11 +98,11 @@ permissions:
 jobs:
   release-held-exchange:
     name: Release shipments held with exchange${{ inputs.dry_run && ' (dry run)' || '' }}
-    # Scheduled runs always include this script.
+    # Disabled: explicit manual selection only. Not run by the schedule and
+    # deliberately excluded from `all`. To re-enable it in `all`, add
+    # `|| inputs.scripts == 'all'` below.
     if: >-
-      github.event_name == 'schedule'
-      || inputs.scripts == 'release-held-exchange'
-      || inputs.scripts == 'all'
+      inputs.scripts == 'release-held-exchange'
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
