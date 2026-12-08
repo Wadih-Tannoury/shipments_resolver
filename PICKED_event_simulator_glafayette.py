@@ -12,11 +12,13 @@ Pipeline
    and keep the shipment only when BOTH of these hold:
        * activeTaskName           == Validate Items In Stock
        * fulfillmentLocationCode  LIKE %GX%
-4. Call the GETFULLORDER API for each surviving shipment.
+4. Build the PICKED payload from the items, shipmentNumber and brand already on the
+   Kibo shipment fetched in step 3 (GETFULLORDER is no longer called - it carried
+   nothing the getShipments response does not already hold).
 5. Insert synthetic PICKED rows into prd_shipmentStatus.
 
 Credentials are read from the local files below, or from the environment variables
-BI_BIGQUERY_CREDS / TIL_BIGQUERY_CREDS / GETFULLORDER_API_CREDS / KIBO_API_CREDS when
+BI_BIGQUERY_CREDS / TIL_BIGQUERY_CREDS / KIBO_API_CREDS when
 those are set (so the same file runs unchanged in GitHub Actions).
 
 Usage
@@ -69,12 +71,6 @@ TIL_CREDS_FILE = (
     r"C:\Users\WadihTannoury\OneDrive - The Level Group"
     r"\API keys and credentials\tlg-wlfs-prd"
     r"\service account API credentials.txt"
-)
-
-API_CREDS_FILE = (
-    r"C:\Users\WadihTannoury\OneDrive - The Level Group"
-    r"\API keys and credentials\getFullOrder"
-    r"\getFullOrder_API_credentials.json"
 )
 
 # Kibo OAuth credentials: {"client_id": "...", "client_secret": "..."}
@@ -300,16 +296,6 @@ def external_order_id_of(shipment_order_number: str) -> str:
         return value
     index = EXTERNAL_ORDER_ID_POSITION - 1
     return value[:index] + EXTERNAL_ORDER_ID_CHARACTER + value[index + 1:]
-
-
-def build_order_url(shipment_order_number: str) -> str:
-    """The GETFULLORDER URL, unchanged from the original script."""
-    brand_code = shipment_order_number[:2]
-    order_id = external_order_id_of(shipment_order_number)
-    return (
-        f"https://zelda.thelevelgroup.com/return/api/v1"
-        f"/brands/{brand_code}/orders/{order_id}"
-    )
 
 
 # ---------------------------------------------------------------------------
@@ -630,6 +616,52 @@ def shipment_fulfillment_location(shipment: Dict[str, Any]) -> str:
     return ""
 
 
+def shipment_items(shipment: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The line items of a Kibo shipment."""
+    items = shipment.get("items")
+    if isinstance(items, list):
+        return [item for item in items if isinstance(item, dict)]
+    return []
+
+
+def shipment_kibo_number(shipment: Dict[str, Any]) -> str:
+    """
+    The Kibo shipmentNumber (155184).
+
+    This is what GETFULLORDER called `shipmentId`: fulfill_gxo_shipments.py reverses
+    `logisticOrderNumber` by stripping the 2-character brand prefix and expects exactly
+    this number back, so the two have to stay the same value.
+    """
+    for value in iter_values(shipment, "shipmentNumber"):
+        text = clean(value)
+        if text:
+            return text
+    return ""
+
+
+def shipment_brand(shipment: Dict[str, Any], shipment_order_number: str) -> str:
+    """
+    The 2-character brand prefix of logisticOrderNumber ('DJ').
+
+    data.siteDomain carries it; the first 2 characters of the shipmentOrderNumber are
+    the fallback. It MUST stay 2 characters or fulfill_gxo_shipments.py cannot strip it.
+    """
+    for value in iter_values(shipment, "siteDomain"):
+        text = clean(value)
+        if text:
+            return text
+    return clean(shipment_order_number)[:2]
+
+
+def shipment_brand_code(shipment: Dict[str, Any], shipment_order_number: str) -> str:
+    """data.brandCode ('11'), as GETFULLORDER's order.brandCode used to supply it."""
+    for value in iter_values(shipment, "brandCode"):
+        text = clean(value)
+        if text:
+            return text
+    return clean(shipment_order_number)[:2]
+
+
 def shipment_matches(
     shipment: Dict[str, Any], active_task: str, location_regex: re.Pattern[str],
 ) -> Tuple[bool, str, Dict[str, str]]:
@@ -749,7 +781,7 @@ def main() -> int:
         fail("The Kibo credentials must contain non-empty 'client_id' and 'client_secret'.")
     kibo = KiboClient(kibo_creds, args.auth_url, args.host, args.timeout)
 
-    eligible: List[Candidate] = []
+    eligible: List[Tuple[Candidate, Dict[str, Any]]] = []
     for candidate in remaining:
         son = candidate.shipment_order_number
         external_order_id = external_order_id_of(son)
@@ -775,7 +807,7 @@ def main() -> int:
             if ok:
                 log(f"  {son}: OK (task '{seen['active_task']}', "
                     f"location {seen['fulfillment_location_code']})")
-                eligible.append(candidate)
+                eligible.append((candidate, shipment))
                 break
             log(f"  {son}: skipped - {reason}")
 
@@ -785,66 +817,43 @@ def main() -> int:
         return 0
 
     # ------------------------------------------------------------------
-    # STEP 4 - Call GETFULLORDER for each eligible shipment
+    # STEP 4 - Build the PICKED payload from the Kibo shipment of step 3
     # ------------------------------------------------------------------
-    log(f"\n> Step 4: Calling GETFULLORDER for {len(eligible)} shipments ...")
-    api_creds = load_json_credentials(
-        "GETFULLORDER_API_CREDS", API_CREDS_FILE, "GETFULLORDER credentials"
-    )
-    log(f"  Loaded API credentials (client_id: {clean(api_creds['client_id'])[:6]}...)")
-
-    session = requests.Session()
-    session.headers.update({
-        "client_id": api_creds["client_id"],
-        "client_secret": api_creds["client_secret"],
-    })
+    log(f"\n> Step 4: Building the PICKED payloads for {len(eligible)} shipments ...")
 
     rows_to_insert: List[Dict[str, Any]] = []
 
-    for candidate in eligible:
+    # The Kibo shipment kept by step 3 already carries everything the event needs
+    # (items, shipmentNumber, brand), so there is no second API call to make. It is
+    # the shipment matched on this shipmentOrderNumber, not merely the first of the
+    # order, so the line items belong to this shipment.
+    for candidate, shipment in eligible:
         son = candidate.shipment_order_number
-        url = build_order_url(son)
-        log(f"  GET {url}")
 
-        try:
-            resp = session.get(url, timeout=args.timeout)
-        except requests.RequestException as exc:
-            warn(f"    Network error: {exc}")
-            continue
-
-        if resp.status_code == 404:
-            log("    -> Not found (404). Skipping.")
-            continue
-        if not resp.ok:
-            warn(f"    HTTP {resp.status_code}. Skipping.")
-            continue
-
-        try:
-            order_data = resp.json()
-        except ValueError:
-            warn("    The GETFULLORDER response was not JSON. Skipping.")
-            continue
-
-        # Match shipment in API response
-        matched_shipment = None
-        for s in order_data.get("shipments", []):
-            if clean(s.get("shipmentOrderNumber")) == son:
-                matched_shipment = s
-                break
-
-        if matched_shipment is None:
-            log("    -> No matching shipment found in the API response. Skipping.")
-            continue
-
-        items = matched_shipment.get("items", [])
+        items = shipment_items(shipment)
         if not items:
-            log("    -> No items in the matched shipment. Skipping.")
+            log(f"  {son}: no items on the Kibo shipment. Skipping.")
             continue
 
-        order_info = order_data.get("order", {})
-        brand_code = clean(order_info.get("brandCode")) or son[:2]
-        oms_shipment_number = clean(matched_shipment.get("shipmentId"))
-        brand = clean(order_info.get("brand")) or brand_code
+        oms_shipment_number = shipment_kibo_number(shipment)
+        if not oms_shipment_number:
+            warn(f"  {son}: the Kibo shipment carries no shipmentNumber. Skipping.")
+            continue
+
+        brand = shipment_brand(shipment, son)
+        brand_code = shipment_brand_code(shipment, son)
+
+        # fulfill_gxo_shipments.py strips exactly 2 characters off logisticOrderNumber
+        # to recover the Kibo shipmentNumber, so a longer prefix would break the follow-up.
+        if len(brand) != 2:
+            warn(f"  {son}: brand '{brand}' is not 2 characters; "
+                 f"logisticOrderNumber would not reverse. Skipping.")
+            continue
+        if not oms_shipment_number.isdigit():
+            warn(f"  {son}: shipmentNumber '{oms_shipment_number}' is not numeric. Skipping.")
+            continue
+
+        log(f"  {son}: {len(items)} item(s), shipmentNumber {oms_shipment_number}, brand {brand}")
 
         carton_id = random_carton_id()
         products = []
@@ -856,7 +865,7 @@ def main() -> int:
                     "productLineId": random_product_line_id(),
                     "cartonId": carton_id,
                 },
-                "productId": clean(item.get("sku")),
+                "productId": clean(item.get("sku")) or clean(item.get("productCode")),
                 "quantity": item.get("quantity", 1),
             })
 
