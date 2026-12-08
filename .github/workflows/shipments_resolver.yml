@@ -295,7 +295,6 @@ jobs:
           BI_BIGQUERY_CREDS: ${{ secrets.BI_BIGQUERY_CREDS }}
           TIL_BIGQUERY_CREDS: ${{ secrets.TIL_BIGQUERY_CREDS }}
           KIBO_API_CREDS: ${{ secrets.KIBO_API_CREDS }}
-          GETFULLORDER_API_CREDS: ${{ secrets.GETFULLORDER_API_CREDS }}
           INPUT_SHIPMENT_PATTERN: ${{ inputs.picked_shipment_pattern || '%GL%' }}
           INPUT_ACTIVE_TASK: ${{ inputs.picked_active_task }}
           INPUT_LOCATION_PATTERN: ${{ inputs.picked_location_pattern || '%GX%' }}
