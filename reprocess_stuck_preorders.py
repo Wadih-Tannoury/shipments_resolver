@@ -9,7 +9,9 @@ Pipeline
 --------
 1. Read the candidates from BigQuery (BI project):
        `tlg-business-intelligence-prd`.til.oms_active_shipments
-   with the tenant_id and site_id of each row.
+   keeping only shipmentStatus = 'READY' and
+   fulfillmentStatus = 'Validate Items In Stock', with the tenant_id and site_id
+   of each row.
 2. Drop the ones that already carry a PICKED event in
    `tlg-wlfs-prd`.til.prd_shipmentStatus.
 3. Kibo gate - GET /api/commerce/shipments?filter=externalOrderId=={externalOrderId}
@@ -99,7 +101,8 @@ DEFAULT_PAGE_SIZE = 200
 DEFAULT_SHIPMENT_PATTERN = "%"                # every active shipment order number
 DEFAULT_ACTIVE_TASK = "Validate Items In Stock"
 DEFAULT_LOCATION_PATTERN = "%GX%"             # GXO fulfilment locations
-DEFAULT_OMS_STATUS = ""                       # no shipmentStatus filter by default
+DEFAULT_OMS_STATUS = "READY"                  # oms_active_shipments.shipmentStatus
+DEFAULT_FULFILLMENT_STATUS = "Validate Items In Stock"   # oms_active_shipments.fulfillmentStatus
 DEFAULT_MIN_WORKING_HOURS = 24.0
 
 PICKED_EVENT_TYPE = "PICKED"
@@ -122,6 +125,7 @@ SHIPMENT_NUMBER_CANDIDATES = ("shipmentOrderNumber", "shipment_order_number")
 TENANT_CANDIDATES = ("tenant_id", "tenantId")
 SITE_CANDIDATES = ("site_id", "siteId")
 OMS_STATUS_CANDIDATES = ("shipmentStatus", "shipment_status", "status")
+FULFILLMENT_STATUS_CANDIDATES = ("fulfillmentStatus", "fulfillment_status")
 LAST_MODIFIED_CANDIDATES = (
     "lastModifiedDate", "last_modified_date", "lastModifieddate", "lastmodifieddate",
 )
@@ -136,7 +140,7 @@ ORDER_ID_EXCEPTION_TAGS = ("EUF", "USF", "FF-")
 CSV_FIELDS = [
     "shipment_order_number", "external_order_id", "tenant_id", "site_id",
     "kibo_shipment_number", "active_task", "fulfillment_location_code", "is_preorder",
-    "oms_shipment_status", "last_modified_date", "working_hours_elapsed",
+    "oms_shipment_status", "oms_fulfillment_status", "last_modified_date", "working_hours_elapsed",
     "action", "flagged", "error",
 ]
 
@@ -356,6 +360,7 @@ class Row:
     tenant_id: str = ""
     site_id: str = ""
     oms_shipment_status: str = ""
+    oms_fulfillment_status: str = ""
     external_order_id: str = ""
     kibo_shipment_number: str = ""
     active_task: str = ""
@@ -383,16 +388,24 @@ class CreationRow:
 # ---------------------------------------------------------------------------
 
 def fetch_candidates(
-    client: bigquery.Client, pattern: str, oms_status: str, limit: int,
-    only_numbers: Sequence[str],
+    client: bigquery.Client, pattern: str, oms_status: str, fulfillment_status: str,
+    limit: int, only_numbers: Sequence[str],
 ) -> List[Row]:
-    """The active shipments to examine, from oms_active_shipments."""
+    """
+    The active shipments to examine, from oms_active_shipments.
+
+    Both status filters are applied here rather than after the Kibo lookup, because
+    step 3 costs one HTTP call per row that reaches it.
+    """
     where = f"`{BI_PROJECT}.{BI_DATASET}.{BI_TABLE}`"
     columns = table_columns(client, BI_PROJECT, BI_DATASET, BI_TABLE)
     number_col = resolve_column(columns, SHIPMENT_NUMBER_CANDIDATES, where)
     tenant_col = resolve_column(columns, TENANT_CANDIDATES, where)
     site_col = resolve_column(columns, SITE_CANDIDATES, where)
     status_col = resolve_column(columns, OMS_STATUS_CANDIDATES, where, required=bool(oms_status))
+    fulfillment_col = resolve_column(
+        columns, FULFILLMENT_STATUS_CANDIDATES, where, required=bool(fulfillment_status)
+    )
 
     filters = [
         f"`{number_col}` IS NOT NULL",
@@ -403,17 +416,28 @@ def fetch_candidates(
     if oms_status:
         filters.append(f"UPPER(TRIM(CAST(`{status_col}` AS STRING))) = UPPER(@oms_status)")
         params.append(bigquery.ScalarQueryParameter("oms_status", "STRING", oms_status))
+    if fulfillment_status:
+        filters.append(
+            f"UPPER(TRIM(CAST(`{fulfillment_col}` AS STRING))) = UPPER(@fulfillment_status)"
+        )
+        params.append(
+            bigquery.ScalarQueryParameter("fulfillment_status", "STRING", fulfillment_status)
+        )
     if only_numbers:
         filters.append(f"CAST(`{number_col}` AS STRING) IN UNNEST(@only_numbers)")
         params.append(bigquery.ArrayQueryParameter("only_numbers", "STRING", list(only_numbers)))
 
     status_select = f"CAST(`{status_col}` AS STRING)" if status_col else "CAST(NULL AS STRING)"
+    fulfillment_select = (
+        f"CAST(`{fulfillment_col}` AS STRING)" if fulfillment_col else "CAST(NULL AS STRING)"
+    )
     sql = f"""
         SELECT DISTINCT
             CAST(`{number_col}` AS STRING) AS shipment_order_number,
             CAST(`{tenant_col}` AS STRING) AS tenant_id,
             CAST(`{site_col}`   AS STRING) AS site_id,
-            {status_select} AS oms_shipment_status
+            {status_select} AS oms_shipment_status,
+            {fulfillment_select} AS oms_fulfillment_status
         FROM {where}
         WHERE {' AND '.join(filters)}
         ORDER BY shipment_order_number
@@ -438,6 +462,7 @@ def fetch_candidates(
             tenant_id=tenant,
             site_id=clean(record["site_id"]),
             oms_shipment_status=clean(record["oms_shipment_status"]),
+            oms_fulfillment_status=clean(record["oms_fulfillment_status"]),
         ))
     return rows
 
@@ -918,7 +943,10 @@ def parse_args() -> argparse.Namespace:
                              f"(default '{DEFAULT_LOCATION_PATTERN.replace('%', '%%')}', GXO).")
     parser.add_argument("--oms-status", default=DEFAULT_OMS_STATUS,
                         help=f"Keep only rows with this shipmentStatus in {BI_TABLE} "
-                             "(empty = no filter).")
+                             f"(default '{DEFAULT_OMS_STATUS}', empty = no filter).")
+    parser.add_argument("--fulfillment-status", default=DEFAULT_FULFILLMENT_STATUS,
+                        help=f"Keep only rows with this fulfillmentStatus in {BI_TABLE} "
+                             f"(default '{DEFAULT_FULFILLMENT_STATUS}', empty = no filter).")
     parser.add_argument("--min-working-hours", type=float, default=DEFAULT_MIN_WORKING_HOURS,
                         help="How old the lastModifiedDate must be, in working hours "
                              "(Monday to Friday, weekends not counted). "
@@ -950,6 +978,7 @@ def parse_args() -> argparse.Namespace:
     if args.min_working_hours < 0:
         parser.error("--min-working-hours cannot be negative.")
     args.oms_status = args.oms_status.strip()
+    args.fulfillment_status = args.fulfillment_status.strip()
     args.active_task = args.active_task.strip()
     args.host = re.sub(r"^https?://", "", args.host.strip()).split("/", 1)[0].rstrip(".")
     return args
@@ -967,7 +996,8 @@ def main() -> int:
 
     log(f"Mode: {'DRY RUN' if args.dry_run else 'LIVE'}")
     log(f"Candidates: {BI_TABLE} where shipment_order_number LIKE '{args.shipment_pattern}'"
-        + (f", shipmentStatus = {args.oms_status}" if args.oms_status else ""))
+        + (f", shipmentStatus = '{args.oms_status}'" if args.oms_status else "")
+        + (f", fulfillmentStatus = '{args.fulfillment_status}'" if args.fulfillment_status else ""))
     log(f"Kibo gate: active task = '{args.active_task or '(any)'}', "
         f"fulfillmentLocationCode LIKE '{args.location_pattern}'"
         + (", preorder item required" if require_preorder else ""))
@@ -982,8 +1012,8 @@ def main() -> int:
     bi_client = get_bq_client(bi_creds, BI_PROJECT)
 
     rows = fetch_candidates(
-        bi_client, args.shipment_pattern, args.oms_status, args.limit,
-        split_numbers(args.shipment_order_numbers),
+        bi_client, args.shipment_pattern, args.oms_status, args.fulfillment_status,
+        args.limit, split_numbers(args.shipment_order_numbers),
     )
     candidates_read = len(rows)
     log(f"  Found {candidates_read} active shipments.")

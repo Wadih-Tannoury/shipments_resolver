@@ -31,9 +31,18 @@ statement. The BI service account only reads, so Data Viewer is enough there.
 ## What the run does
 
 1. **Candidates** — reads the active shipments from
-   `tlg-business-intelligence-prd.til.oms_active_shipments`, keeping
-   `shipment_order_number` matching the LIKE pattern (default `%`, every number) with
-   each row's `tenant_id` and `site_id`.
+   `tlg-business-intelligence-prd.til.oms_active_shipments`, keeping only rows where
+
+   | Column | Must be |
+   | --- | --- |
+   | `shipmentStatus` | `READY` |
+   | `fulfillmentStatus` | `Validate Items In Stock` |
+   | `shipment_order_number` | matching the LIKE pattern, default `%` |
+
+   with each row's `tenant_id` and `site_id`. Both status filters run in SQL rather
+   than after the Kibo lookup, because step 3 costs one HTTP call per row that
+   reaches it. Either can be switched off by passing an empty string, and both are
+   compared case-insensitively with the surrounding whitespace trimmed.
 
 2. **No PICKED event** — drops every shipment that already has one in
    `tlg-wlfs-prd.til.prd_shipmentStatus`:
@@ -94,8 +103,11 @@ Column names are resolved case-insensitively against the real schema, so
 | `preorder_location_pattern` | `%GX%` | LIKE pattern for `fulfillmentLocationCode` |
 | `preorder_min_working_hours` | `24` | How old `lastModifiedDate` must be, in working hours |
 
-Each Kibo lookup is one HTTP call per candidate, so narrow the run with
-`preorder_shipment_pattern` or `limit` rather than sweeping every active shipment.
+The two status filters are not dispatch inputs: their defaults (`READY` and
+`Validate Items In Stock`) are the behaviour the job is for, and `--oms-status` /
+`--fulfillment-status` change them on a local run. Each Kibo lookup is one HTTP call
+per candidate that survives the SQL filters, so narrow a wide run further with
+`preorder_shipment_pattern` or `limit`.
 
 ## Command line flags
 
@@ -103,7 +115,8 @@ The job exposes the four inputs above. These exist on the script as well, for lo
 
 | Flag | Meaning |
 | --- | --- |
-| `--oms-status` | Keep only rows with this `shipmentStatus` in `oms_active_shipments` |
+| `--oms-status` | `shipmentStatus` to keep in `oms_active_shipments`, default `READY` |
+| `--fulfillment-status` | `fulfillmentStatus` to keep in `oms_active_shipments`, default `Validate Items In Stock` |
 | `--no-require-preorder` | Drop the `data.preorder = true` condition |
 | `--include-already-marked` | Also flag rows whose `toBeReprocessed` is already true |
 | `--batch-size`, `--page-size`, `--timeout`, `--max-retries` | Transport tuning |
