@@ -39,10 +39,32 @@ statement. The BI service account only reads, so Data Viewer is enough there.
    | `fulfillmentStatus` | `Validate Items In Stock` |
    | `shipment_order_number` | matching the LIKE pattern, default `%` |
 
-   with each row's `tenant_id` and `site_id`. Both status filters run in SQL rather
-   than after the Kibo lookup, because step 3 costs one HTTP call per row that
-   reaches it. Either can be switched off by passing an empty string, and both are
-   compared case-insensitively with the surrounding whitespace trimmed.
+   with each row's `tenant_id` and `site_id`. Either status filter can be switched off
+   by passing an empty string; both are compared case-insensitively with the
+   surrounding whitespace trimmed.
+
+   The `shipment_json` column holds the Kibo shipment, so the fulfilment location and
+   the preorder flag are read from it in the same query:
+
+   ```sql
+   AND UPPER(COALESCE(
+         JSON_VALUE(shipment_json, '$.fulfillmentLocationCode'),
+         JSON_VALUE(shipment_json, '$.assignedLocationCode'),
+         ''
+   )) LIKE UPPER(@location_pattern)
+   AND EXISTS (
+         SELECT 1
+         FROM UNNEST(JSON_QUERY_ARRAY(shipment_json, '$.items')) AS line_item
+         WHERE LOWER(IFNULL(JSON_VALUE(line_item, '$.data.preorder'), '')) = 'true'
+   )
+   ```
+
+   This is a prefilter, not the decision: `shipment_json` is a snapshot and can lag, so
+   step 3 re-checks both against the live shipment. It keeps the Kibo calls down to the
+   rows that can still qualify, which is what makes the default `%` pattern affordable.
+   `--no-json-prefilter` turns it off, and the run falls back to one HTTP call per
+   candidate. If the column is missing the script warns and does the same, rather than
+   failing.
 
 2. **No PICKED event** — drops every shipment that already has one in
    `tlg-wlfs-prd.til.prd_shipmentStatus`:
@@ -106,8 +128,8 @@ Column names are resolved case-insensitively against the real schema, so
 The two status filters are not dispatch inputs: their defaults (`READY` and
 `Validate Items In Stock`) are the behaviour the job is for, and `--oms-status` /
 `--fulfillment-status` change them on a local run. Each Kibo lookup is one HTTP call
-per candidate that survives the SQL filters, so narrow a wide run further with
-`preorder_shipment_pattern` or `limit`.
+per candidate that survives the SQL filters. With the prefilter on, that is already a
+small set; narrow it further with `preorder_shipment_pattern` or `limit` if needed.
 
 ## Command line flags
 
@@ -117,7 +139,8 @@ The job exposes the four inputs above. These exist on the script as well, for lo
 | --- | --- |
 | `--oms-status` | `shipmentStatus` to keep in `oms_active_shipments`, default `READY` |
 | `--fulfillment-status` | `fulfillmentStatus` to keep in `oms_active_shipments`, default `Validate Items In Stock` |
-| `--no-require-preorder` | Drop the `data.preorder = true` condition |
+| `--no-require-preorder` | Drop the `data.preorder = true` condition, in the prefilter and the Kibo gate |
+| `--no-json-prefilter` | Do not read the location and preorder flag out of `shipment_json` |
 | `--include-already-marked` | Also flag rows whose `toBeReprocessed` is already true |
 | `--batch-size`, `--page-size`, `--timeout`, `--max-retries` | Transport tuning |
 
