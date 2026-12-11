@@ -129,6 +129,18 @@ TIMESTAMP_CANDIDATES = (
 )
 # Identifies the rows to flag in the BigQuery update step.
 TRANSACTION_ID_CANDIDATES = ("transactionId", "transaction_id")
+USER_PROPERTIES_CANDIDATES = ("requestUserProperties", "request_user_properties")
+
+# Written to requestUserProperties on every row the update touches.
+REQUEST_USER_PROPERTIES: Dict[str, Any] = {
+    "newStatus": "NA",
+    "originWMS": "KIBO",
+    "contentType": "application/json; charset=UTF-8",
+    "MULE_ENCODING": "UTF-8",
+    "successfulActions": ["ERP Request Insert"],
+    "shipmentHeld": True,
+    "failedActions": ["Ecom Orders Status Update"],
+}
 
 TRUE_STRINGS = {"TRUE", "T", "1", "Y", "YES"}
 
@@ -464,6 +476,7 @@ def fetch_held_events(
     ts_col = resolve_column(schema, TIMESTAMP_CANDIDATES, where, required=False)
     transaction_col = resolve_column(schema, TRANSACTION_ID_CANDIDATES, where)
     reprocess_col = resolve_column(schema, REPROCESS_CANDIDATES, where, required=False)
+    user_properties_col = resolve_column(schema, USER_PROPERTIES_CANDIDATES, where, required=False)
 
     filters = [
         f"til1.`{event_col}` = @event_type",
@@ -564,6 +577,8 @@ def fetch_held_events(
         "warning": warning_col,
         "reprocess": reprocess_col,
         "reprocess_type": column_data_type(schema, reprocess_col) if reprocess_col else "",
+        "user_properties": user_properties_col,
+        "user_properties_type": column_data_type(schema, user_properties_col) if user_properties_col else "",
     }
     return rows, columns, read
 
@@ -597,7 +612,7 @@ def mark_to_be_reprocessed(
     batch_size: int,
 ) -> Tuple[int, str]:
     """
-    Set toBeReprocessed = TRUE on the given BigQuery rows.
+    Set toBeReprocessed = TRUE and rewrite requestUserProperties on the given BigQuery rows.
 
     The rows are identified by the transactionId values the SELECT returned, so exactly
     those rows are touched and nothing else that shares an order number.
@@ -614,6 +629,23 @@ def mark_to_be_reprocessed(
     value = reprocess_true_literal(columns["reprocess_type"])
     transaction_col = columns["transaction"]
 
+    # requestUserProperties is rewritten alongside the flag, on exactly the same rows.
+    user_properties_col = columns.get("user_properties", "")
+    set_clauses = [f"`{reprocess_col}` = {value}"]
+    if user_properties_col:
+        user_properties_type = (columns.get("user_properties_type") or "").upper()
+        expression = (
+            "PARSE_JSON(@user_properties)" if user_properties_type.startswith("JSON")
+            else "@user_properties"
+        )
+        set_clauses.append(f"`{user_properties_col}` = {expression}")
+    else:
+        warn(
+            f"No column named {list(USER_PROPERTIES_CANDIDATES)} exists in "
+            f"{TIL_EVENTS_TABLE}; only the flag is updated."
+        )
+    user_properties_json = json.dumps(REQUEST_USER_PROPERTIES, separators=(",", ":"))
+
     transaction_ids = dedupe(row.transaction_id for row in rows)
     if not transaction_ids:
         return 0, f"No {transaction_col} was returned by the query, so no row can be identified."
@@ -623,7 +655,7 @@ def mark_to_be_reprocessed(
     # update inside the set of rows the SELECT returned, so those siblings stay untouched.
     sql = f"""
         UPDATE {table}
-        SET `{reprocess_col}` = {value}
+        SET {", ".join(set_clauses)}
         WHERE CAST(`{transaction_col}` AS STRING) IN UNNEST(@transaction_ids)
           AND `{columns['event']}` = @event_type
           AND `{columns['warning']}` LIKE @warning_like
@@ -636,6 +668,10 @@ def mark_to_be_reprocessed(
             bigquery.ScalarQueryParameter("event_type", "STRING", EVENT_TYPE),
             bigquery.ScalarQueryParameter("warning_like", "STRING", WARNING_MESSAGE_LIKE),
         ]
+        if user_properties_col:
+            params.append(
+                bigquery.ScalarQueryParameter("user_properties", "STRING", user_properties_json)
+            )
         try:
             job = client.query(sql, job_config=bigquery.QueryJobConfig(query_parameters=params))
             job.result()
