@@ -11,7 +11,9 @@ Pipeline
        `tlg-business-intelligence-prd`.til.oms_active_shipments
    keeping only shipmentStatus = 'READY' and
    fulfillmentStatus = 'Validate Items In Stock', with the tenant_id and site_id
-   of each row.
+   of each row. The shipment_json column holds the Kibo shipment, so the fulfilment
+   location (%GX%) and the preorder flag are read from it here too, which keeps the
+   Kibo calls in step 3 down to the rows that can still qualify.
 2. Drop the ones that already carry a PICKED event in
    `tlg-wlfs-prd`.til.prd_shipmentStatus.
 3. Kibo gate - GET /api/commerce/shipments?filter=externalOrderId=={externalOrderId}
@@ -126,6 +128,7 @@ TENANT_CANDIDATES = ("tenant_id", "tenantId")
 SITE_CANDIDATES = ("site_id", "siteId")
 OMS_STATUS_CANDIDATES = ("shipmentStatus", "shipment_status", "status")
 FULFILLMENT_STATUS_CANDIDATES = ("fulfillmentStatus", "fulfillment_status")
+SHIPMENT_JSON_CANDIDATES = ("shipment_json", "shipmentJson", "shipment_payload")
 LAST_MODIFIED_CANDIDATES = (
     "lastModifiedDate", "last_modified_date", "lastModifieddate", "lastmodifieddate",
 )
@@ -389,13 +392,20 @@ class CreationRow:
 
 def fetch_candidates(
     client: bigquery.Client, pattern: str, oms_status: str, fulfillment_status: str,
+    location_pattern: str, require_preorder: bool, use_json_prefilter: bool,
     limit: int, only_numbers: Sequence[str],
 ) -> List[Row]:
     """
     The active shipments to examine, from oms_active_shipments.
 
-    Both status filters are applied here rather than after the Kibo lookup, because
-    step 3 costs one HTTP call per row that reaches it.
+    Every filter that can run here does, because step 3 costs one HTTP call per row
+    that reaches it. Besides the two status columns, the shipment_json column holds
+    the Kibo shipment, so the fulfilment location and the preorder flag are read
+    straight out of it rather than one GET at a time.
+
+    The Kibo gate in step 3 still re-checks all of this against the live shipment:
+    shipment_json is a snapshot and can be behind, so it narrows the set but does not
+    decide it.
     """
     where = f"`{BI_PROJECT}.{BI_DATASET}.{BI_TABLE}`"
     columns = table_columns(client, BI_PROJECT, BI_DATASET, BI_TABLE)
@@ -406,6 +416,10 @@ def fetch_candidates(
     fulfillment_col = resolve_column(
         columns, FULFILLMENT_STATUS_CANDIDATES, where, required=bool(fulfillment_status)
     )
+    json_col = resolve_column(columns, SHIPMENT_JSON_CANDIDATES, where, required=False)
+    if use_json_prefilter and not json_col:
+        warn(f"  No {list(SHIPMENT_JSON_CANDIDATES)} column in {BI_TABLE}; the location "
+             "and preorder conditions are left to the Kibo gate in step 3.")
 
     filters = [
         f"`{number_col}` IS NOT NULL",
@@ -423,6 +437,25 @@ def fetch_candidates(
         params.append(
             bigquery.ScalarQueryParameter("fulfillment_status", "STRING", fulfillment_status)
         )
+    if use_json_prefilter and json_col:
+        # JSON_VALUE and JSON_QUERY_ARRAY read a STRING column as well as a JSON one.
+        if location_pattern:
+            filters.append(f"""UPPER(COALESCE(
+                JSON_VALUE(`{json_col}`, '$.fulfillmentLocationCode'),
+                JSON_VALUE(`{json_col}`, '$.assignedLocationCode'),
+                ''
+            )) LIKE UPPER(@location_pattern)""")
+            params.append(
+                bigquery.ScalarQueryParameter("location_pattern", "STRING", location_pattern)
+            )
+        if require_preorder:
+            # items[] only, never reassignedItems[]: an item that was reassigned away
+            # must not keep its old shipment in the set.
+            filters.append(f"""EXISTS (
+                SELECT 1
+                FROM UNNEST(JSON_QUERY_ARRAY(`{json_col}`, '$.items')) AS line_item
+                WHERE LOWER(IFNULL(JSON_VALUE(line_item, '$.data.preorder'), '')) = 'true'
+            )""")
     if only_numbers:
         filters.append(f"CAST(`{number_col}` AS STRING) IN UNNEST(@only_numbers)")
         params.append(bigquery.ArrayQueryParameter("only_numbers", "STRING", list(only_numbers)))
@@ -951,6 +984,10 @@ def parse_args() -> argparse.Namespace:
                         help="How old the lastModifiedDate must be, in working hours "
                              "(Monday to Friday, weekends not counted). "
                              f"Default {DEFAULT_MIN_WORKING_HOURS:g}.")
+    parser.add_argument("--no-json-prefilter", action="store_true",
+                        help=f"Do not read the fulfilment location and the preorder flag out "
+                             f"of the {BI_TABLE} shipment_json column; leave both to the "
+                             "Kibo gate. Slower, one HTTP call per candidate.")
     parser.add_argument("--no-require-preorder", action="store_true",
                         help="Do not require data.preorder = true on a line item.")
     parser.add_argument("--include-already-marked", action="store_true",
@@ -998,6 +1035,9 @@ def main() -> int:
     log(f"Candidates: {BI_TABLE} where shipment_order_number LIKE '{args.shipment_pattern}'"
         + (f", shipmentStatus = '{args.oms_status}'" if args.oms_status else "")
         + (f", fulfillmentStatus = '{args.fulfillment_status}'" if args.fulfillment_status else ""))
+    if not args.no_json_prefilter:
+        log(f"Prefilter: {BI_TABLE}.shipment_json fulfillmentLocationCode LIKE "
+            f"'{args.location_pattern}'" + (", preorder item" if require_preorder else ""))
     log(f"Kibo gate: active task = '{args.active_task or '(any)'}', "
         f"fulfillmentLocationCode LIKE '{args.location_pattern}'"
         + (", preorder item required" if require_preorder else ""))
@@ -1013,6 +1053,7 @@ def main() -> int:
 
     rows = fetch_candidates(
         bi_client, args.shipment_pattern, args.oms_status, args.fulfillment_status,
+        args.location_pattern, require_preorder, not args.no_json_prefilter,
         args.limit, split_numbers(args.shipment_order_numbers),
     )
     candidates_read = len(rows)
