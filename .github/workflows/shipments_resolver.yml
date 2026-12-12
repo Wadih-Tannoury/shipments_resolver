@@ -9,6 +9,10 @@ name: Shipments resolver
 #
 # No script is on a schedule. release-held-exchange is disabled: it is skipped by the
 # `all` option and runs only when picked by name from the dispatch menu.
+#
+# reconcile_cancellations.py is NOT in here. It runs hourly and commits its logs,
+# so it has a workflow of its own, reconcile_cancellations.yml, with its own
+# concurrency group and `contents: write`. This one stays manual and read only.
 
 on:
   workflow_dispatch:
