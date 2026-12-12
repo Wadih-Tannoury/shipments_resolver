@@ -117,9 +117,15 @@ jobs:
       - name: Run
         env:
           BI_BIGQUERY_CREDS: ${{ secrets.BI_BIGQUERY_CREDS }}
-          WLFS_BIGQUERY_CREDS: ${{ secrets.WLFS_BIGQUERY_CREDS }}
+          # The worker reads these two under the names operational_tools gave
+          # them. This repository already had the same credentials under its own
+          # names, so they are mapped here rather than duplicated as new secrets,
+          # and the vendored client code stays byte-identical to the original.
+          #   WLFS_BIGQUERY_CREDS <- TIL_BIGQUERY_CREDS  (tlg-wlfs-prd, read only here)
+          #   GXO_API_KEY         <- GXO_API_CREDS       (raw key or the whole JSON)
+          WLFS_BIGQUERY_CREDS: ${{ secrets.TIL_BIGQUERY_CREDS }}
           KIBO_API_CREDS: ${{ secrets.KIBO_API_CREDS }}
-          GXO_API_KEY: ${{ secrets.GXO_API_KEY }}
+          GXO_API_KEY: ${{ secrets.GXO_API_CREDS }}
           KIBO_TENANT_MAP: ${{ vars.KIBO_TENANT_MAP }}
           GXO_URL: ${{ vars.GXO_URL }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}

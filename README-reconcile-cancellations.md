@@ -46,12 +46,20 @@ idempotent, so running either copy is safe; a new column just has to be added to
 
 ## Repository secrets
 
-| Secret | Content |
-| --- | --- |
-| `BI_BIGQUERY_CREDS` | Service account JSON for `tlg-business-intelligence-prd` |
-| `WLFS_BIGQUERY_CREDS` | Service account JSON for `tlg-wlfs-prd` |
-| `KIBO_API_CREDS` | `{"client_id": "...", "client_secret": "..."}` |
-| `GXO_API_KEY` | The endpoint key: the raw key, or the whole `GXO_endpoint_key.json` |
+| Secret in this repository | Content | Reaches the worker as |
+| --- | --- | --- |
+| `BI_BIGQUERY_CREDS` | Service account JSON for `tlg-business-intelligence-prd` | `BI_BIGQUERY_CREDS` |
+| `TIL_BIGQUERY_CREDS` | Service account JSON for `tlg-wlfs-prd` | `WLFS_BIGQUERY_CREDS` |
+| `KIBO_API_CREDS` | `{"client_id": "...", "client_secret": "..."}` | `KIBO_API_CREDS` |
+| `GXO_API_CREDS` | The endpoint key: the raw key, or the whole `GXO_endpoint_key.json` | `GXO_API_KEY` |
+
+**Every one of these already existed in this repository** — no new secret is
+needed. Two of them are named differently here than in operational_tools, where
+this worker came from, so the workflow maps them in its `env:` block. The worker
+itself still reads `WLFS_BIGQUERY_CREDS` and `GXO_API_KEY`, which is what keeps
+`warehouse_cancellation_api.py` identical to its original. Renaming the secrets
+instead would have meant editing the vendored code and starting the drift the
+table below warns about.
 
 `BI_BIGQUERY_CREDS` needs `roles/bigquery.dataEditor` on the dataset holding
 `til.warehouse_orders_cancellation_table`, not read access alone: this worker writes to it.
@@ -59,9 +67,9 @@ idempotent, so running either copy is safe; a new column just has to be added to
 Optional repository variables: `KIBO_TENANT_MAP`, merged over the built-in brand map, and
 `GXO_URL`, to point a run at a test endpoint.
 
-Note that the other scripts in this repository use `TIL_BIGQUERY_CREDS` for `tlg-wlfs-prd`
-while this one uses `WLFS_BIGQUERY_CREDS` for the same project. Both names have to exist as
-secrets; renaming either is a change to the scripts that read it.
+The `tlg-wlfs-prd` account is used read-only here — `prd_shipmentStatus` and `prd_orders`.
+Only the BI account writes, and it needs `roles/bigquery.dataEditor` on the dataset holding
+`til.warehouse_orders_cancellation_table`, not read access alone.
 
 ## The ledger
 
