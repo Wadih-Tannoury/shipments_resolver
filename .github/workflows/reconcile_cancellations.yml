@@ -117,15 +117,16 @@ jobs:
       - name: Run
         env:
           BI_BIGQUERY_CREDS: ${{ secrets.BI_BIGQUERY_CREDS }}
-          # The worker reads these two under the names operational_tools gave
-          # them. This repository already had the same credentials under its own
-          # names, so they are mapped here rather than duplicated as new secrets,
-          # and the vendored client code stays byte-identical to the original.
-          #   WLFS_BIGQUERY_CREDS <- TIL_BIGQUERY_CREDS  (tlg-wlfs-prd, read only here)
-          #   GXO_API_KEY         <- GXO_API_CREDS       (raw key or the whole JSON)
+          # This repository calls the tlg-wlfs-prd service account
+          # TIL_BIGQUERY_CREDS, which is the name fulfill_gxo_shipments.py and
+          # release_held_exchange_shipments.py read it under. The worker reads it
+          # as WLFS_BIGQUERY_CREDS, the operational_tools name, so it is mapped
+          # here rather than duplicated — that keeps the vendored client code
+          # byte-identical to the copy it came from.
           WLFS_BIGQUERY_CREDS: ${{ secrets.TIL_BIGQUERY_CREDS }}
           KIBO_API_CREDS: ${{ secrets.KIBO_API_CREDS }}
-          GXO_API_KEY: ${{ secrets.GXO_API_CREDS }}
+          # NOT GXO_API_CREDS, which is a different credential in this repository.
+          GXO_API_KEY: ${{ secrets.GXO_API_KEY }}
           KIBO_TENANT_MAP: ${{ vars.KIBO_TENANT_MAP }}
           GXO_URL: ${{ vars.GXO_URL }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
