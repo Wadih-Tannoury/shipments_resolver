@@ -29,9 +29,6 @@ name: Reconcile cancellations
 # apart so a scheduled commit can never collide with a resolver run.
 
 on:
-  schedule:
-    # Hourly. GitHub's cron is best effort and can arrive several minutes late.
-    - cron: "0 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
