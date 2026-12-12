@@ -51,15 +51,16 @@ idempotent, so running either copy is safe; a new column just has to be added to
 | `BI_BIGQUERY_CREDS` | Service account JSON for `tlg-business-intelligence-prd` | `BI_BIGQUERY_CREDS` |
 | `TIL_BIGQUERY_CREDS` | Service account JSON for `tlg-wlfs-prd` | `WLFS_BIGQUERY_CREDS` |
 | `KIBO_API_CREDS` | `{"client_id": "...", "client_secret": "..."}` | `KIBO_API_CREDS` |
-| `GXO_API_CREDS` | The endpoint key: the raw key, or the whole `GXO_endpoint_key.json` | `GXO_API_KEY` |
+| `GXO_API_KEY` | The endpoint key: the raw key, or the whole `GXO_endpoint_key.json` | `GXO_API_KEY` |
 
-**Every one of these already existed in this repository** — no new secret is
-needed. Two of them are named differently here than in operational_tools, where
-this worker came from, so the workflow maps them in its `env:` block. The worker
-itself still reads `WLFS_BIGQUERY_CREDS` and `GXO_API_KEY`, which is what keeps
-`warehouse_cancellation_api.py` identical to its original. Renaming the secrets
-instead would have meant editing the vendored code and starting the drift the
-table below warns about.
+`TIL_BIGQUERY_CREDS` is named differently here than in operational_tools, where
+this worker came from, so the workflow maps it in its `env:` block. The worker
+still reads it as `WLFS_BIGQUERY_CREDS`, which is what keeps
+`warehouse_cancellation_api.py` identical to its original; renaming it in the
+code would have started the drift the table below warns about.
+
+**`GXO_API_CREDS` is a different credential in this repository and must not be
+used here.** The worker needs `GXO_API_KEY`, the endpoint key.
 
 `BI_BIGQUERY_CREDS` needs `roles/bigquery.dataEditor` on the dataset holding
 `til.warehouse_orders_cancellation_table`, not read access alone: this worker writes to it.
