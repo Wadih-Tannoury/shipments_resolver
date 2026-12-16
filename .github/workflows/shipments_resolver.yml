@@ -2,13 +2,13 @@ name: Shipments resolver
 
 # One workflow for every script in this repository.
 #
-#   release-held-exchange : release_held_exchange_shipments.py  (DISABLED, explicit selection only)
+#   release-held-exchange : release_held_exchange_shipments.py  (manual only)
 #   fulfill-gxo           : fulfill_gxo_shipments.py            (manual only)
 #   reassign-blocked      : reassign_blocked_shipments.py       (manual only)
 #   reprocess-preorders   : reprocess_stuck_preorders.py        (manual only)
 #
-# No script is on a schedule. release-held-exchange is disabled: it is skipped by the
-# `all` option and runs only when picked by name from the dispatch menu.
+# No script is on a schedule. Every script runs from the dispatch menu, either by name
+# or through the `all` option.
 #
 # reconcile_cancellations.py is NOT in here. It runs hourly and commits its logs,
 # so it has a workflow of its own, reconcile_cancellations.yml, with its own
@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       scripts:
-        description: "Which script(s) to run (release-held-exchange is disabled: it is excluded from 'all')"
+        description: "Which script(s) to run"
         type: choice
         options:
           - release-held-exchange
@@ -102,11 +102,10 @@ permissions:
 jobs:
   release-held-exchange:
     name: Release shipments held with exchange${{ inputs.dry_run && ' (dry run)' || '' }}
-    # Disabled: explicit manual selection only. Not run by the schedule and
-    # deliberately excluded from `all`. To re-enable it in `all`, add
-    # `|| inputs.scripts == 'all'` below.
+    # Manual runs only. Add `github.event_name == 'schedule' ||` to put it on the schedule.
     if: >-
       inputs.scripts == 'release-held-exchange'
+      || inputs.scripts == 'all'
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
