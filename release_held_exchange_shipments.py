@@ -138,8 +138,9 @@ REQUEST_USER_PROPERTIES: Dict[str, Any] = {
     "contentType": "application/json; charset=UTF-8",
     "MULE_ENCODING": "UTF-8",
     "successfulActions": ["ERP Request Insert"],
-    "shipmentHeld": True,
+    "shipmentHeld": False,
     "failedActions": ["Ecom Orders Status Update"],
+    "retryCount": 1,
 }
 
 TRUE_STRINGS = {"TRUE", "T", "1", "Y", "YES"}
@@ -631,7 +632,7 @@ def mark_to_be_reprocessed(
 
     # requestUserProperties is rewritten alongside the flag, on exactly the same rows.
     user_properties_col = columns.get("user_properties", "")
-    set_clauses = [f"`{reprocess_col}` = {value}"]
+    set_clauses = []
     if user_properties_col:
         user_properties_type = (columns.get("user_properties_type") or "").upper()
         expression = (
@@ -644,6 +645,7 @@ def mark_to_be_reprocessed(
             f"No column named {list(USER_PROPERTIES_CANDIDATES)} exists in "
             f"{TIL_EVENTS_TABLE}; only the flag is updated."
         )
+    set_clauses.append(f"`{reprocess_col}` = {value}")
     user_properties_json = json.dumps(REQUEST_USER_PROPERTIES, separators=(",", ":"))
 
     transaction_ids = dedupe(row.transaction_id for row in rows)
