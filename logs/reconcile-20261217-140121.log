@@ -1,0 +1,869 @@
+Run started   : 2026-12-17T14:01:21+00:00
+Run finished  : 2026-12-17T14:03:14+00:00
+Mode          : LIVE
+Ledger        : tlg-business-intelligence-prd.til.warehouse_orders_cancellation_table
+Resend after  : 24.0h without a CANCELLED event
+Kibo targets  : READY,BACKORDER,CUSTOMER_CARE
+
+Counts: cancelled=16, confirmed=11, sent=8, skipped=825
+
+[picked] SKIPPED   BB-BSA2314423024-1 items=42889693794669x1 order=- shipment=93571 :: Kibo already has shipment 93571 as REASSIGNED; nothing was sent
+[picked] SKIPPED   CA-FF-TGC192170898 items=058055828213004x1 order=- shipment=56160 :: Kibo already has shipment 56160 as REASSIGNED; nothing was sent
+[picked] SKIPPED   CA-FF-TGC192693174 items=058055828336819x1 order=- shipment=56518 :: Kibo already has shipment 56518 as REASSIGNED; nothing was sent
+[picked] SKIPPED   DG-EUC01668685 items=158055829780840x1 order=- shipment=780836 :: Kibo already has shipment 780836 as REASSIGNED; nothing was sent
+[picked] SKIPPED   DG-EUC01669313 items=158055829780840x1 order=- shipment=780841 :: Kibo already has shipment 780841 as REASSIGNED; nothing was sent
+[picked] SKIPPED   DG-EUC01669759 items=158055829780840x1 order=- shipment=780838 :: Kibo already has shipment 780838 as REASSIGNED; nothing was sent
+[picked] SKIPPED   DG-EUD01668763 items=158055829780840x1 order=- shipment=780837 :: Kibo already has shipment 780837 as REASSIGNED; nothing was sent
+[picked] SKIPPED   DG-EUD01669593 items=158055829780840x1 order=- shipment=780839 :: Kibo already has shipment 780839 as REASSIGNED; nothing was sent
+[picked] CANCELLED DG-FF-DWH192813663 items=158054797537593x1 order=- shipment=789354[READY] :: picked 2026-12-17T06:22:50+00:00, cancelled 2026-12-17T12:46:07+00:00
+[picked] SKIPPED   DJ-FF-LDJ192501215 items=111100000178620x1 order=- shipment=155397 :: Kibo already has shipment 155397 as REASSIGNED; nothing was sent
+[picked] CANCELLED DJ-FF-LDJ192501215 items=111100000178620x1 order=- shipment=156175[READY] :: picked 2026-12-16T21:45:47+00:00, cancelled 2026-12-17T14:49:03+00:00
+[picked] SKIPPED   DJ-FF-LDJ192501348 items=118053682379799x1 order=- shipment=155396 :: Kibo already has shipment 155396 as REASSIGNED; nothing was sent
+[picked] CANCELLED DJ-FF-LDJ192501348 items=118053682379799x1 order=- shipment=156174[READY] :: picked 2026-12-16T21:21:25+00:00, cancelled 2026-12-17T14:51:06+00:00
+[picked] SKIPPED   DJ-FF-LDJ192691466 items=118053682392408x1 order=- shipment=155864 :: Kibo already has shipment 155864 as REASSIGNED; nothing was sent
+[picked] SKIPPED   HE-EUA00143135 items=338055403618927x1 order=- shipment=115810 :: Kibo already has shipment 115810 as REASSIGNED; nothing was sent
+[picked] SKIPPED   HE-FF-TH5191931129 items=338055403459636x1 order=- shipment=114084 :: Kibo already has shipment 114084 as REASSIGNED; nothing was sent
+[picked] SKIPPED   HE-FF-TH5191931129 items=338055403459636x1 order=- shipment=114605 :: Kibo already has shipment 114605 as REASSIGNED; nothing was sent
+[picked] SKIPPED   HE-FF-TH5192123902 items=338055403458424x1 order=- shipment=114464 :: Kibo already has shipment 114464 as REASSIGNED; nothing was sent
+[picked] CANCELLED HE-FF-TH5192797959 items=338055403459551x1 order=- shipment=116245[READY] :: picked 2026-12-16T16:23:37+00:00, cancelled 2026-12-17T12:35:54+00:00
+[picked] CANCELLED LN-CTA1920398449-4 items=097330037283088x1 order=- shipment=690898[READY] :: picked 2026-11-26T10:27:46+00:00, cancelled 2026-12-17T13:24:25+00:00
+[picked] CANCELLED LN-CTA1928766648-4 items=09198964768620x1 order=- shipment=702625[READY] :: picked 2026-12-16T11:24:57+00:00, cancelled 2026-12-17T13:39:56+00:00
+[picked] SKIPPED   LN-FF-NTP192805164 items=094068804018139x1, 094068804183141x1 order=- shipment=702775 :: Kibo already has shipment 702775 as REASSIGNED; nothing was sent
+[picked] SKIPPED   LN-FF-P2N192198319 items=585057890979171x1, 585061107364384x1, 585061107364537x1 order=- shipment=695387 :: Kibo already has shipment 695387 as REASSIGNED; nothing was sent
+[picked] SKIPPED   LN-FF-P2N192249431 items=585057890991937x1 order=- shipment=696175 :: Kibo already has shipment 696175 as REASSIGNED; nothing was sent
+[picked] SKIPPED   LN-FF-P2N192271109 items=585059107961603x1 order=- shipment=696439 :: Kibo already has shipment 696439 as REASSIGNED; nothing was sent
+[picked] SKIPPED   LN-FF-P2N192271365 items=585059107945108x1 order=- shipment=696443 :: Kibo already has shipment 696443 as REASSIGNED; nothing was sent
+[picked] CANCELLED LN-FF-P2N192824161 items=585061107365695x1 order=- shipment=703029[READY] :: picked 2026-12-17T07:14:59+00:00, cancelled 2026-12-17T13:40:59+00:00
+[picked] CANCELLED LN-IMAP26121679613 items=098053819977577x1 order=- shipment=702784[READY] :: picked 2026-12-16T14:40:38+00:00, cancelled 2026-12-17T13:40:57+00:00
+[picked] CANCELLED OW-FF-OW7192776968 items=518051594408170x1 order=- shipment=126672[READY] :: picked 2026-12-16T06:56:36+00:00, cancelled 2026-12-17T14:53:09+00:00
+[picked] SKIPPED   PA-FF-PA7192030342 items=538055167758976x1, 538055167761761x1 order=- shipment=86305 :: Kibo already has shipment 86305 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192030342 items=538055167758976x1, 538055167761761x1 order=- shipment=86698 :: Kibo already has shipment 86698 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192030342 items=538055167758976x1, 538055167761761x1 order=- shipment=86988 :: Kibo already has shipment 86988 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192030342 items=538055167758976x1, 538055167761761x1 order=- shipment=87225 :: Kibo already has shipment 87225 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192030342 items=538055167758976x1, 538055167761761x1 order=- shipment=87372 :: Kibo already has shipment 87372 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192030342 items=538055167758976x1, 538055167761761x1 order=- shipment=87468 :: Kibo already has shipment 87468 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192030342 items=538055167758976x1, 538055167761761x1 order=- shipment=87555 :: Kibo already has shipment 87555 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192552866 items=536295155368479x1 order=- shipment=89652 :: Kibo already has shipment 89652 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192740492 items=536295155308147x1, 536295155367816x1 order=- shipment=89270 :: Kibo already has shipment 89270 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192740492 items=536295155308147x1, 536295155367816x1 order=- shipment=89550 :: Kibo already has shipment 89550 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192752302 items=536295155393716x1 order=- shipment=89316 :: Kibo already has shipment 89316 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192752302 items=536295155393716x1 order=- shipment=89560 :: Kibo already has shipment 89560 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192752302 items=536295155393716x1 order=- shipment=89650 :: Kibo already has shipment 89650 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192770066 items=538055167670889x1 order=- shipment=89410 :: Kibo already has shipment 89410 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192770066 items=538055167670889x1 order=- shipment=89649 :: Kibo already has shipment 89649 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192787744 items=538055167677987x1 order=- shipment=89496 :: Kibo already has shipment 89496 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PA-FF-PA7192787744 items=538055167677987x1 order=- shipment=89655 :: Kibo already has shipment 89655 as REASSIGNED; nothing was sent
+[picked] CANCELLED PA-FF-PA7192810296 items=538055167664390x1 order=- shipment=89626[READY] :: picked 2026-12-16T15:43:06+00:00, cancelled 2026-12-17T13:42:02+00:00
+[picked] CANCELLED PA-FF-PA7192810297 items=538055167682660x1 order=- shipment=89627[READY] :: picked 2026-12-16T15:37:55+00:00, cancelled 2026-12-17T13:42:01+00:00
+[picked] SKIPPED   PJ-FF-TGP192483323 items=358059382821286x1 order=- shipment=161030 :: Kibo already has shipment 161030 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PJ-FF-TGP192483323 items=358059382821286x1 order=- shipment=162841 :: Kibo already has shipment 162841 as REASSIGNED; nothing was sent
+[picked] SKIPPED   PJ-FF-TGP192483323 items=358059382821286x1 order=- shipment=163058 :: Kibo already has shipment 163058 as REASSIGNED; nothing was sent
+[picked] SKIPPED   RC-USA00021845 items=468051205186725x1 order=- shipment=74591 :: Kibo already has shipment 74591 as REASSIGNED; nothing was sent
+[picked] SKIPPED   SC-EUB01305801 items=174260461342811x1 order=- shipment=326899 :: Kibo already has shipment 326899 as REASSIGNED; nothing was sent
+[picked] SKIPPED   SC-EUF01306296 items=174260461342750x1 order=- shipment=327295 :: Kibo already has shipment 327295 as REASSIGNED; nothing was sent
+[picked] SKIPPED   SC-FF-TGA192757442 items=174260461337282x1 order=- shipment=327592 :: Kibo already has shipment 327592 as REASSIGNED; nothing was sent
+[picked] SKIPPED   SC-NPA1080455381-000 items=174260461230194x1 order=- shipment=327290 :: Kibo already has shipment 327290 as REASSIGNED; nothing was sent
+[picked] SKIPPED   SC-ZLA11003164045034 items=174260461206595x1 order=- shipment=327317 :: Kibo already has shipment 327317 as REASSIGNED; nothing was sent
+[picked] CANCELLED SW-FF-SW5192664198 items=040194662866118x1 order=- shipment=74799[READY] :: picked 2026-12-17T06:54:23+00:00, cancelled 2026-12-17T12:40:58+00:00
+[picked] SKIPPED   SW-FF-SW5192683694 items=040199689098108x1 order=- shipment=74609 :: Kibo already has shipment 74609 as REASSIGNED; nothing was sent
+[picked] CANCELLED SW-FF-SW5192683694 items=040199689098108x1 order=- shipment=74798[READY] :: picked 2026-12-17T06:46:27+00:00, cancelled 2026-12-17T12:38:57+00:00
+[picked] SKIPPED   WF-EUA00029243 items=569010968144983x1 order=- shipment=56296 :: Kibo already has shipment 56296 as REASSIGNED; nothing was sent
+[picked] SKIPPED   WF-EUA00029690 items=569002839134148x1 order=- shipment=57391 :: Kibo already has shipment 57391 as REASSIGNED; nothing was sent
+[picked] SKIPPED   WF-EUA00029816 items=569010968098422x1 order=- shipment=57757 :: Kibo already has shipment 57757 as REASSIGNED; nothing was sent
+[picked] SKIPPED   WF-EUC00028752 items=569004897770443x1 order=- shipment=55778 :: Kibo already has shipment 55778 as REASSIGNED; nothing was sent
+[picked] SKIPPED   WF-EUC00028913 items=569010352713269x1 order=- shipment=55770 :: Kibo already has shipment 55770 as REASSIGNED; nothing was sent
+[picked] SKIPPED   WF-EUF00028467 items=569010352554244x1 order=- shipment=55773 :: Kibo already has shipment 55773 as REASSIGNED; nothing was sent
+[picked] SKIPPED   WF-FF-T3W192149990 items=569010968133307x1 order=- shipment=50509 :: Kibo already has shipment 50509 as REASSIGNED; nothing was sent
+[picked] CANCELLED WF-FF-T3W192849485 items=569010968122820x1 order=- shipment=58865[READY] :: picked 2026-12-17T10:38:44+00:00, cancelled 2026-12-17T14:40:49+00:00
+[picked] SKIPPED   WL-FF-WST192712436 items=128008215097435x1 order=- shipment=191728 :: Kibo already has shipment 191728 as REASSIGNED; nothing was sent
+[picked] SKIPPED   WL-FF-WST192712436 items=128008215097435x1 order=- shipment=192172 :: Kibo already has shipment 192172 as REASSIGNED; nothing was sent
+[picked] SKIPPED   WL-FF-WST192761409 items=128008215097435x1 order=- shipment=191973 :: Kibo already has shipment 191973 as REASSIGNED; nothing was sent
+[picked] CANCELLED WL-FF-WST192793770 items=128032397078425x1 order=- shipment=192120[READY] :: picked 2026-12-16T11:48:38+00:00, cancelled 2026-12-17T14:56:12+00:00
+[picked] CANCELLED WL-FF-WST192807925 items=128031638059094x1 order=- shipment=192175[READY] :: picked 2026-12-16T15:35:02+00:00, cancelled 2026-12-17T12:44:05+00:00
+[confirm] SKIPPED   SC-USA00010483 items=174260461250789 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   LN-MTAFR1CDAA62C32C9 items=093700943660275 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   SC-USA00009809 items=174260461222816 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   SC-USA00010485 items=174260461257177 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   LN-EUA01699565 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH192720598 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1928489897-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1928499809-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1928889970-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP192731309 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP192741416 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP192760781 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-IMAP26121573172 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST192678547 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1928689765-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   MA-EUA00013748 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-EUA01303846 items=17260461363797 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   OW-FF-OW7192672412 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7192663423 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PA-FF-PA7192711150 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DJ-EUA00003289 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-USA00010478 items=174260461257603 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   OW-FF-OW7192613473 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7192605140 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH192639133 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH192630337 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-USA00010486 items=174260461319585;174260461426146 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   LN-FF-NTP192304783 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTC1920062177-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTANO4F570BCE23D5 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1920018640-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTASE0D9BBF0F961D items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1920269985-4 items=098055167680789 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   LN-CTA1920716274-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1928505706-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1926165133-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTAFR78A8196AB1CE items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1928405907-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTANO7A4738A4CB53 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1928412949-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST192090060 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1928402083-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1928542347-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1928222072-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-FF-TH5190190669 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP190814274 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191086944 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190397765 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH191355894 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190614568 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1926918308-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190874569 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190119969 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH191040098 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190215594 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP190506075 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190395269 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-P2N191215867 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-EUA00591503 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-USA00008185 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190490021 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W190134549 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190478576 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-EUA00070522 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190316704 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PA-FF-PA7191256073 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP191181894 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191386568 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUF0189640040 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W191646033 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-EUA00592344 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUA01683238 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190601988 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH191205214 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1926557420-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191063486 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190205952 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190162701 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190133299 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190762353 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUB01682208 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUA01680793 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190526958 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191182960 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191208267 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190653829 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W190370018 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-JPA00012535 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190479798 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191203756 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190191277 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190365520 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH191116899 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PA-USA00019585 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W190454031 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   CA-FF-TGC190907887 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP190865987 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190125977 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190231783 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUA01684644 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1922135754-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190268505 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190500456 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUF0189916073 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190542011 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190215805 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190381912 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUB01685915 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PL-FF-PL5190474168 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-EUA00070461 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190342123 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191074904 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191236452 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190484038 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP191259511 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191049400 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-LXA00018396 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190384764 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP190240081 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-EUD01288721 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W190240330 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-P2N191181620 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190006834 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191221135 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SW-FF-SW5190588052 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190558153 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-EUJ00006293 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUB01668540 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191216723 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W190528915 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190842787 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-MTADEC0FE558F2326 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTB1927969305-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUB01668570 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-EUC00591364 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-USB00008701 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190311887 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DJ-FF-LDJ190481527 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190101210 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUF0189695129 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUA01689139 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUF0190105327 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTASE301B88013795 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PA-EUA00019755 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP190546087 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190447937 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH191049225 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-EUC00591211 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W190237370 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190562500 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191136077 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W189888471 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUB01682211 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190280297 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   MA-ZLA10103736923139 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191054189 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-EUA00070520 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190544507 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W191662545 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191106848 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUA01686489 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   RC-EUA00012837 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-EUA00069858 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190398138 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190641694 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-FF-TH5190444170 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH191215583 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUB01673976 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190654268 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191047057 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH191028424 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUF0189762899 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-MTAUKFBA5237E1824 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUF0189729852 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190413685 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-USC11597067 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUA01680682 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190550388 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-EUA00070385 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190489784 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1927052689-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191054340 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   CA-FF-TGC191173350 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP191238920 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-EUE01295705 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PA-FF-PA7190624328 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP191107956 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-EUB00136914 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-FF-TGK191652739 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191241581 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTANO0000003A4677 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-EUA01016697 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W190437059 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-EUF0189621682 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUB01670042 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190408746 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-FF-TGK191665460 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190308391 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190227234 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-MTAPL72FF8F315102 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190204636 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SW-FF-SW5190556027 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7189995464 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191443882 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191055664 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-P2N191201715 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191064923 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-ZLA10911162761877 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191049600 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190797455 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-FF-TH5191227449 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190258868 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-P2N191224655 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191226060 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-EUA00070319 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190466852 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190380359 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DJ-FF-LDJ191185491 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190472574 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190337590 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-MTAPL62CEFBAED9FC items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W189958005 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP191218654 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190399915 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190328529 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190616926 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUA01677643 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-USA00007754 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   CA-FF-TGC190139281 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTANLEEEB1AA77A6F items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-EUC01298257 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP190911137 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190102072 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   RC-EUA00014813 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191183282 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190562461 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DJ-FF-LDJ191001222 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190208944 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP191174130 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-FF-TH5191021001 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191190921 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191200699 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUF0189831014 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190579679 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190265638 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190201245 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP191112973 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   CA-FF-TGC190297005 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   RC-EUA00014667 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191048706 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190415368 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUC01685677 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP190284605 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190562503 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190998425 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTANO960D26C69F85 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-MTANLE1F95F27AE4C items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUB01668521 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-MTAPL5C863A6528EF items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTANO0375ACD36958 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1926038569-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-EUB00137037 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191237544 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190355176 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-EUA00012520 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W191191118 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SW-FF-SW5191135828 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190467197 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PA-FF-PA7191199689 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTANO143308ED0418 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTAUK00000002CD7A items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-EUA00070229 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-EUA00070464 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190571275 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PA-FF-PA7190519693 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191045975 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190454148 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191217710 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190191720 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W191659615 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190551808 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W191126708 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1926968235-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-EUB00070522 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP191131034 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190384743 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191237615 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190395825 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-FF-TH5190951475 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190982103 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-EUF0189565171 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190738045 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190218629 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191043655 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1922809202-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUB01668364 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP190659063 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-EUF0189528995 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   MA-EUA00011813 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PA-FF-PA7190070468 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190693607 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190200375 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-CTA1926990038-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA189998396 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191236941 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   FL-EUA00054506 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190415723 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190314678 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190259843 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DJ-FF-LDJ191195877 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190302418 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190414041 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP191220138 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W190624938 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SW-FF-SW5191204767 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-EUF0189465731 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP191136162 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PJ-FF-TGP190867552 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191074832 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   FE-EUA00135397 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191174896 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190331061 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7189912477 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-EUB00010738 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190227339 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-FF-TH5191172686 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191041773 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190559266 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191109045 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTANO55A0448031B2 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP191190746 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-USC00007746 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190277378 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP191218341 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190135753 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-EUB00012483 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190626354 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190482330 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W191249623 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190227777 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191074144 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190397631 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191166927 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191048655 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA191015502 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190076938 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SW-FF-SW5191218181 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTANO5B296F7A696B items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DJ-FF-LDJ190556479 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP191037058 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   RC-EUA00014781 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-CTA1929590240-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190139120 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-ZLA10703204455997 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTANO07B5625FFAC4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W192223275 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-MTASE2091187CB9F5 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-USA00007462 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-FF-TH5191047009 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W191182089 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190450530 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-MTBPLB1C7716336F1 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190494854 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PA-FF-PA7191185157 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP190331907 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUA01683180 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-MTANOD1FE30657D65 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-FF-TH5190875950 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   PA-FF-PA7190504902 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA189802566 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190406409 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7189652643 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-EUA01684616 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   FE-EUC00122287 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   BB-MTAUK81FF2499CD55 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190455706 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SC-FF-TGA190483428 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7191192908 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-FF-TH5190986987 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191058559 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7189845897 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST190559723 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   DG-FF-DWH190747767 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191053167 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   OW-FF-OW7190735172 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WF-FF-T3W190738471 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-BSA2311078383-1 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-FF-NTP192178586 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-BSA2310916339-1 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTB1929491598-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   HE-EUA00140718 items=338055403663194;338055403664535 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   LN-CTB1920218990-4 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   LN-CTA1929798026-4 items=094260461262591 order=- :: 1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items
+[confirm] SKIPPED   WL-FF-WST191362205 items=128032397057260 order=- :: 1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items
+[confirm] SKIPPED   LN-CTA1920332346-4 items=091200193321688 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   WL-FF-WST191585820 items=124251501407607;124251501413202;125063081348442;125420000777897;125600413615997;125704444093417;128718142049826;129180015980823 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DG-EUF0188444522 items=158054797373702;158054797486334 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DG-EUA01676184 items=158054754407273;158054754407938;158056669925828;158057971185955 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   BB-EUA00068868 items=42500012142564 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   WL-FF-WST191189540 items=125600413632697 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DG-EUF0188532777 items=158056265109660;158056265180973 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   SW-FF-SW5190748251 items=040198682608901 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   LN-EUA01680037 items=094571633798474 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DG-EUF0187991190 items=158057142397194 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DJ-GLA1300463155071 items=118053682355076 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   WL-FF-WST191068167 items=129781614288534;129781649800435;129781649803399;129781649804471 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DJ-GLB1300462671527 items=118053682204831 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   FE-USC00050519 items=488051525546612 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   LN-EUF2177325053 items=098050592046179 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   WL-FF-WST190469548 items=129783754405796;129783836582339;129783836582346;129783836594257;129783836594547;129783836596510;129783836596527 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   FE-EUB0012TSTGQ2 items=488051525640983 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   FE-USB00050519 items=488051525546612 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   FE-USA00050519 items=488051525546612 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DG-EUF0188365364 items=158059579034659;158059579034666;158059579891672 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   LN-EUF2177468950 items=097622792201880 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DJ-FF-LDJ190452813 items=111100000370109;118053682337560 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   PA-EUF0183380392 items=538055167761730 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   LN-CTA88990903-4 items=098059039069214 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DG-EUF0188667541 items=158056265180997 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   LN-MTASEA2FFD2D9E6AA items=093700943767370 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   FE-EUA00124011 items=484070034022329;488051525641010 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   SW-FF-SW5190748948 items=040194258804722 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   SC-MTBFR0D235F14C991 items=17 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DJ-GLA1300463059448 items=118053682356684 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   OW-FF-OW7190768129 items=511200193242624 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   FE-EUA00127057 items=488051525641058;488051525641089 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DJ-GLB1300462608867 items=118053682357902;118053682357926 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DJ-GLA1300463059890 items=118053682362456 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DJ-FF-LDJ189583747 items=118053682521204;118053682521259 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DG-EUF0189952773 items=158052145666483;158052145666674 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   OW-FF-OW7189551176 items=518055266619604 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   LN-CTA1924944305-4 items=098051209217982;098051209218002 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DJ-EUB00365195 items=118053682311836;118053682448600;118053682449034;118053682449713;118053682450115;118053682450610;118053682451082;118053682457435;118053682457664 order=- :: 1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items
+[confirm] SKIPPED   DG-EUA01675498 items=158056669926139;158057971183920;158057971188161 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   SC-MTAPL8E3506568BE8 items=17 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   BB-EUA00068872 items=42500012142069 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   FE-EUA00120956 items=488051525449289 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   WL-EUF0189810822 items=128008215228204;128718142060142 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DJ-GLB1300462707383 items=118053682278269 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   WL-FF-WST190337587 items=121200000092794;121200000103995;125056194306447;125056194306454;125063081348350;125063081348459;125063081348589;125425005810914;125425005811607;125425005812949;125425005813489;125425005813564;125425005813663;125714693006465;128050054538570;128050054538860;128050054538952;128050054538983;128050054538990;128050054539041;128050054539065;128050054539577;128050054539782;128053847271531;128053847271555;128718142076327 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   FE-EUA00120798 items=488051525556451 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   OW-FF-OW7190536304 items=514894626351334 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   WL-EUF0189215344 items=124251501405610;124251501406020;124251501409977;124251501410676;125063081073382;125704444084934;125709262075799;128003299323647;128008215219738;128030118040362;128032397003212;128718142076754;128718591933264 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   FE-EUA00120954 items=484070032316925 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   SC-MTAPLB95040693C1F items=17 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   DJ-GLA1300463101095 items=118053682276883 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   WL-FF-WST190949014 items=129783836502931 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   SW-MTAUK95C709254B98 items=04196036571475 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] SKIPPED   CV-EUC00084838 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   CA-EUC00859254 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   SW-EUE00828053 items=- order=- :: the row has no shipment_items, so no CANCELLED event can be matched to it; nothing was confirmed
+[confirm] SKIPPED   WL-FF-WST191057470 items=128718142078277 order=- :: 1 CANCELLED event(s) in prd_shipmentStatus, none carrying exactly these items
+[confirm] SKIPPED   DG-FF-DWH191090938 items=158057576191962;158057576475413 order=- :: no CANCELLED event in prd_shipmentStatus
+[confirm] CONFIRMED SW-FF-SW5192683694 items=040199689098108 order=- :: confirmed from the CANCELLED event of 2026-12-17T12:38:57+00:00
+[confirm] CONFIRMED LN-CTA1928766648-4 items=09198964768620 order=- :: confirmed from the CANCELLED event of 2026-12-17T13:39:56+00:00
+[confirm] CONFIRMED LN-IMAP26121679613 items=098053819977577 order=- :: confirmed from the CANCELLED event of 2026-12-17T13:40:57+00:00
+[confirm] CONFIRMED HE-FF-TH5192797959 items=338055403459551 order=- :: confirmed from the CANCELLED event of 2026-12-17T12:35:54+00:00
+[confirm] CONFIRMED LN-FF-P2N192824161 items=585061107365695 order=- :: confirmed from the CANCELLED event of 2026-12-17T13:40:59+00:00
+[confirm] CONFIRMED DG-FF-DWH192813663 items=158054797537593 order=- :: confirmed from the CANCELLED event of 2026-12-17T12:46:07+00:00
+[confirm] CONFIRMED WL-FF-WST192807925 items=128031638059094 order=- :: confirmed from the CANCELLED event of 2026-12-17T12:44:05+00:00
+[confirm] CONFIRMED PA-FF-PA7192810297 items=538055167682660 order=- :: confirmed from the CANCELLED event of 2026-12-17T13:42:01+00:00
+[confirm] CONFIRMED LN-CTA1920398449-4 items=097330037283088 order=- :: confirmed from the CANCELLED event of 2026-12-17T13:24:25+00:00
+[confirm] CONFIRMED SW-FF-SW5192664198 items=040194662866118 order=- :: confirmed from the CANCELLED event of 2026-12-17T12:40:58+00:00
+[confirm] CONFIRMED PA-FF-PA7192810296 items=538055167664390 order=- :: confirmed from the CANCELLED event of 2026-12-17T13:42:02+00:00
+[resend] SENT      LN-EUA01699565 items=- order=LN-EU-01699565 :: resent, attempt 2; TLITGX0009: HTTP 200; the ledger was updated
+[resend] SENT      OW-FF-OW7192672412 items=- order=OW-FF-OW7192672412 :: resent, attempt 3; TLITGX0051: HTTP 200; the ledger was updated
+[resend] SENT      OW-FF-OW7192663423 items=- order=OW-FF-OW7192663423 :: resent, attempt 3; TLITGX0051: HTTP 200; the ledger was updated
+[resend] SENT      OW-FF-OW7192613473 items=- order=OW-FF-OW7192613473 :: resent, attempt 4; TLITGX0051: HTTP 200; the ledger was updated
+[resend] SENT      OW-FF-OW7192605140 items=- order=OW-FF-OW7192605140 :: resent, attempt 4; TLITGX0051: HTTP 200; the ledger was updated
+[resend] SENT      DG-FF-DWH192639133 items=- order=DG-FF-DWH192639133 :: resent, attempt 4; TLITGX0015: HTTP 200; the ledger was updated
+[resend] SENT      DG-FF-DWH192630337 items=- order=DG-FF-DWH192630337 :: resent, attempt 4; TLITGX0015: HTTP 200; the ledger was updated
+[resend] SENT      DG-FF-DWH191090938 items=158057576191962;158057576475413 order=DG-FF-DWH191090938 :: resent, attempt 24; TLITGX0015: HTTP 200; the ledger was updated
+[kibo] SKIPPED   DG-FF-DWH192813663 items=158054797537593 order=DG-FF-DWH192813663 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST192807925 items=128031638059094 order=WL-FF-WST192807925 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5192797959 items=338055403459551 order=HE-FF-TH5192797959 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SW-FF-SW5192683694 items=040199689098108 order=SW-FF-SW5192683694 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   PA-FF-PA7192810297 items=538055167682660 order=PA-FF-PA7192810297 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SW-FF-SW5192664198 items=040194662866118 order=SW-FF-SW5192664198 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   PA-FF-PA7192810296 items=538055167664390 order=PA-FF-PA7192810296 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1928766648-4 items=09198964768620 order=LN-CT-1928766648-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920398449-4 items=097330037283088 order=LN-CT-1920398449-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-P2N192824161 items=585061107365695 order=LN-FF-P2N192824161 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-IMAP26121679613 items=098053819977577 order=LN-IM-P26121679613 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191551328 items=511200193244130 order=OW-FF-OW7191551328 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191580032 items=158056810035567 order=DG-FF-DWH191580032 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191613442 items=518051594700656 order=OW-FF-OW7191613442 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191563500 items=511200190030514 order=OW-FF-OW7191563500 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191606895 items=511200190031535 order=OW-FF-OW7191606895 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191637776 items=158058990825495 order=DG-FF-DWH191637776 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SW-FF-SW5191555874 items=040199690623092 order=SW-FF-SW5191555874 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-FF-T3W191456445 items=569010352504782;569010352915809 order=WF-FF-T3W191456445 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191565378 items=158057996242879 order=DG-FF-DWH191565378 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191556936 items=511200190029433 order=OW-FF-OW7191556936 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-FF-T3W191542641 items=569009752700740 order=WF-FF-T3W191542641 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191555924 items=518721137244137 order=OW-FF-OW7191555924 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191552032 items=158051200936615 order=DG-FF-DWH191552032 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191602976 items=518051594895093 order=OW-FF-OW7191602976 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191155650 items=158057576370527 order=DG-FF-DWH191155650 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191377104 items=158057996628802 order=DG-FF-DWH191377104 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191138283 items=158056265355340 order=DG-FF-DWH191138283 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191552514 items=158051200936196;158056810179407 order=DG-FF-DWH191552514 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   CV-MTANO75605F17D563 items=508059915494659 order=CV-MT-NO75605F17D563 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-MTANOB800864985B3 items=569009752904063 order=WF-MT-NOB800864985B3 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-EUB00011993 items=569010352897303;569010352897402 order=WF-EU-00011993 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-MTAPL9BDEA4FA6878 items=569010968114368;569010968167609 order=WF-MT-PL9BDEA4FA6878 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DJ-USD00032514 items=118053682409243 order=DJ-US-00032514 :: none of the 6 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-USA00014222 items=569009752803847 order=WF-US-00014222 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-USA00014220 items=569009752803908 order=WF-US-00014220 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-USA00014318 items=569009752803847 order=WF-US-00014318 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-USA00014317 items=569009752803847 order=WF-US-00014317 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191839758 items=518055266303145 order=OW-FF-OW7191839758 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191808773 items=518051594408194 order=OW-FF-OW7191808773 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191826956 items=511200190030514 order=OW-FF-OW7191826956 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191810956 items=511200193247407 order=OW-FF-OW7191810956 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191812037 items=518051594926179 order=OW-FF-OW7191812037 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191433789 items=128033050341719 order=WL-FF-WST191433789 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   MA-FF-TM8191315622 items=528055384141537 order=MA-FF-TM8191315622 :: none of the 7 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191736895 items=125415198124707 order=WL-FF-WST191736895 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191810800 items=511200190029167 order=OW-FF-OW7191810800 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191839376 items=511200193246578 order=OW-FF-OW7191839376 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191837490 items=511200193247490 order=OW-FF-OW7191837490 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191787161 items=123397690009244 order=WL-FF-WST191787161 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191818293 items=514894626351235 order=OW-FF-OW7191818293 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-FF-T3W191817334 items=569010968140084 order=WF-FF-T3W191817334 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191814578 items=518721137242928 order=OW-FF-OW7191814578 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5191837251 items=338055403458448 order=HE-FF-TH5191837251 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-FF-T3W191836352 items=569008133044923;569009752221962;569009752222204;569009752222228;569009752223188;569010968122585;569010968122707 order=WF-FF-T3W191836352 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191833938 items=511200193316400;51824411007287 order=OW-FF-OW7191833938 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-NTP191826371 items=09198605212383 order=LN-FF-NTP191826371 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   CV-FF-T9R191827555 items=508059915784286 order=CV-FF-T9R191827555 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-NTP191846401 items=098053195659920 order=LN-FF-NTP191846401 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-NTP191837568 items=097626222121168 order=LN-FF-NTP191837568 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-NTP191839423 items=09198605723919 order=LN-FF-NTP191839423 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   PA-FF-PA7191811410 items=536295155306341 order=PA-FF-PA7191811410 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191798641 items=518721137244229 order=OW-FF-OW7191798641 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191741961 items=128008215141503 order=WL-FF-WST191741961 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SC-FF-TGA191804421 items=174260461432741 order=SC-FF-TGA191804421 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5191828829 items=338055403463275 order=HE-FF-TH5191828829 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920978555-4 items=098057626229911 order=LN-CT-1920978555-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191732171 items=128718142036482 order=WL-FF-WST191732171 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191802309 items=511200190029211 order=OW-FF-OW7191802309 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920248555-4 items=098056263283362 order=LN-CT-1920248555-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191816107 items=518055266029601 order=OW-FF-OW7191816107 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191746353 items=511200193332080 order=OW-FF-OW7191746353 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191745564 items=511200193327116 order=OW-FF-OW7191745564 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191734840 items=511200193327765 order=OW-FF-OW7191734840 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920413021-4 items=090900112445129 order=LN-CT-1920413021-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191717331 items=124251501416166;124251501416173 order=WL-FF-WST191717331 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-FF-T3W191768641 items=569010352504768;569010352673266 order=WF-FF-T3W191768641 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191769985 items=124251501416166;124251501416173 order=WL-FF-WST191769985 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-P2N191761996 items=585057890991241 order=LN-FF-P2N191761996 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191715352 items=511200193246165 order=OW-FF-OW7191715352 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191769518 items=120850073262399 order=WL-FF-WST191769518 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191785640 items=125414780449082 order=WL-FF-WST191785640 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191752867 items=128718142078277 order=WL-FF-WST191752867 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191821892 items=514894626350764;518055266619352 order=OW-FF-OW7191821892 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-P2N191845869 items=585061107364537 order=LN-FF-P2N191845869 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191743023 items=511200193243300;511200193243317;511200193246585;511200193247421;511200193247506 order=OW-FF-OW7191743023 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SC-FF-TGA191834201 items=174260461278523 order=SC-FF-TGA191834201 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191737248 items=511200189730753 order=OW-FF-OW7191737248 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920980378-4 items=098054496840635 order=LN-CT-1920980378-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920580790-4 items=094068584604256 order=LN-CT-1920580790-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920560866-4 items=098053813137069 order=LN-CT-1920560866-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-USA00014503 items=569009752803847 order=WF-US-00014503 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-USA00014609 items=569009752803861 order=WF-US-00014609 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-USA00014322 items=569009752803847;569010968184682 order=WF-US-00014322 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191605559 items=128032397053606 order=WL-FF-WST191605559 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-P2N192100609 items=585061107361130 order=LN-FF-P2N192100609 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191602413 items=125713865001741 order=WL-FF-WST191602413 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191609774 items=129781614285489 order=WL-FF-WST191609774 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191613149 items=125714693154487 order=WL-FF-WST191613149 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192131902 items=511200193246363;511200193246592 order=OW-FF-OW7192131902 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191989560 items=511200190030729 order=OW-FF-OW7191989560 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-NTP192068871 items=098054496832692 order=LN-FF-NTP192068871 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-FF-T3W192167046 items=569002839131680 order=WF-FF-T3W192167046 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   CV-FF-T9R192049912 items=508051121992394 order=CV-FF-T9R192049912 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-NTP192045658 items=093261667822689 order=LN-FF-NTP192045658 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-NTP192125259 items=094550737087295 order=LN-FF-NTP192125259 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192093222 items=511200190007974 order=OW-FF-OW7192093222 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192112129 items=511200193317735 order=OW-FF-OW7192112129 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192074787 items=511200190020430 order=OW-FF-OW7192074787 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5192054687 items=338055403461271 order=HE-FF-TH5192054687 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5192053596 items=338055403458639 order=HE-FF-TH5192053596 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5192005473 items=338055403461318 order=HE-FF-TH5192005473 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH192098665 items=158059579694488 order=DG-FF-DWH192098665 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5191968551 items=338056140785477 order=HE-FF-TH5191968551 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192015842 items=511200193314208 order=OW-FF-OW7192015842 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-MTADE34541EA7E1F6 items=09197064591107 order=LN-MT-DE34541EA7E1F6 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920230882-4 items=090199689410184 order=LN-CT-1920230882-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920056732-4 items=094260461341982 order=LN-CT-1920056732-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   PA-USA00020990 items=536295155315619 order=PA-US-00020990 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-EUA00055067 items=511200190043224 order=OW-EU-00055067 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LA-FF-D8B191851585 items=573612457038962 order=LA-FF-D8B191851585 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST192176153 items=128032397053606;128032397077350 order=WL-FF-WST192176153 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   PA-FF-PA7192121518 items=538055167664390;538055167664420 order=PA-FF-PA7192121518 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LA-FF-D8B191892043 items=573612457038412 order=LA-FF-D8B191892043 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH192087496 items=158051200021076;158056265181765;158056265973087 order=DG-FF-DWH192087496 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   BB-MTAIT26C215382C80 items=42500012275118 order=BB-MT-IT26C215382C80 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LA-FF-D8B192017964 items=573612456744123 order=LA-FF-D8B192017964 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   BB-MTASEA21BE048A01D items=42500012273909;42500012274258;42500012279116 order=BB-MT-SEA21BE048A01D :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LA-FF-D8B191847639 items=573612456744123 order=LA-FF-D8B191847639 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191694749 items=511200190030514 order=OW-FF-OW7191694749 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SC-EUC01299201 items=174260461426177 order=SC-EU-01299201 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   PJ-EUA01030658 items=358059382768741 order=PJ-EU-01030658 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-CTA1928369423-4 items=128032397057260 order=WL-CT-1928369423-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1928669459-4 items=091200193327840 order=LN-CT-1928669459-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1928909164-4 items=091200189387735 order=LN-CT-1928909164-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5192704281 items=338055403463398 order=HE-FF-TH5192704281 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SW-MTADE38A70C7B89CD items=040199690296234 order=SW-MT-DE38A70C7B89CD :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191616507 items=511200193238023;511200193246172;511200193247421;511200193340085 order=OW-FF-OW7191616507 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191697152 items=511200189728880 order=OW-FF-OW7191697152 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191603145 items=158054802811731 order=DG-FF-DWH191603145 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   PA-FF-PA7191702748 items=536295155308611;536295155365713 order=PA-FF-PA7191702748 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191494021 items=158058990966105 order=DG-FF-DWH191494021 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191484355 items=158056810039091 order=DG-FF-DWH191484355 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191508810 items=158059579237333 order=DG-FF-DWH191508810 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191494020 items=158058990242988 order=DG-FF-DWH191494020 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SW-FF-SW5191188422 items=040198682569424 order=SW-FF-SW5191188422 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191524935 items=511200190010141;511200193246585 order=OW-FF-OW7191524935 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920672499-4 items=098139414510 order=LN-CT-1920672499-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191076321 items=128008215228181 order=WL-FF-WST191076321 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191075597 items=128008215229119 order=WL-FF-WST191075597 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191520959 items=511200193244147 order=OW-FF-OW7191520959 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-P2N191480512 items=585059107644896 order=LN-FF-P2N191480512 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191726903 items=518055266345336 order=OW-FF-OW7191726903 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DJ-FF-LDJ191839990 items=118053682458012 order=DJ-FF-LDJ191839990 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191843827 items=158057155231362 order=DG-FF-DWH191843827 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   BB-FF-TGK191831307 items=42194726293751 order=BB-FF-TGK191831307 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191802730 items=511200193321558 order=OW-FF-OW7191802730 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-NTP191836931 items=093700943659385 order=LN-FF-NTP191836931 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191659150 items=158056810179469 order=DG-FF-DWH191659150 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SW-MTADKA10A582F3A94 items=040199690226934 order=SW-MT-DKA10A582F3A94 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191378863 items=128720812133841;128720812138082 order=WL-FF-WST191378863 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191654804 items=511200193324146 order=OW-FF-OW7191654804 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191448784 items=121200000178160;121200000178191 order=WL-FF-WST191448784 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191643949 items=511200193246561 order=OW-FF-OW7191643949 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191646993 items=511200190024025 order=OW-FF-OW7191646993 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191658354 items=511200193247056 order=OW-FF-OW7191658354 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191646510 items=511200193327833 order=OW-FF-OW7191646510 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191660647 items=511200193246929 order=OW-FF-OW7191660647 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191644698 items=51824411009595 order=OW-FF-OW7191644698 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SW-FF-SW5191651698 items=040199690413877 order=SW-FF-SW5191651698 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191647001 items=158054802716333 order=DG-FF-DWH191647001 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-P2N191757376 items=585061107360638 order=LN-FF-P2N191757376 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920891751-4 items=098050889276753 order=LN-CT-1920891751-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920231377-4 items=094068584604256;094068584662447;094068584666889 order=LN-CT-1920231377-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-EUB00054368 items=518055266293569 order=OW-EU-00054368 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-USA00014402 items=569010968184705 order=WF-US-00014402 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-USA00014328 items=569010968184705 order=WF-US-00014328 :: 1 shipment(s) in a cancellable status, none carrying exactly 569010968184705 — 44801[READY]=569010968154883
+[kibo] SKIPPED   WF-USA00014406 items=569010968154906 order=WF-US-00014406 :: 1 shipment(s) in a cancellable status, none carrying exactly 569010968154906 — 44470[READY]=569010968184729
+[kibo] SKIPPED   WF-USB00014327 items=569010968184729 order=WF-US-00014327 :: 1 shipment(s) in a cancellable status, none carrying exactly 569010968184729 — 44447[READY]=569010968154906
+[kibo] SKIPPED   LN-CTA1920769294-4 items=098054496040080 order=LN-CT-1920769294-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920819852-4 items=094260461387409 order=LN-CT-1920819852-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-P2N191950520 items=585061107364742 order=LN-FF-P2N191950520 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191856268 items=124251501416166;124251501416173 order=WL-FF-WST191856268 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-FF-T3W192129990 items=569010968136360 order=WF-FF-T3W192129990 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191644742 items=124251501411505;124251501411659;124251501411918;124251501411932;124251501411956;124251501416814;124251501416852 order=WL-FF-WST191644742 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191657122 items=128059607007266 order=WL-FF-WST191657122 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191764315 items=124251501416845;125063081348442;125063081348459;125400959079402;125400959079419;125400959183383;125400959183505;125414780478792;125600413615997;125704444084934;125704444099488;128008215115023;129180015983138;129781649803399;129781649803405;129781837291137;129783967042191 order=WL-FF-WST191764315 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191758226 items=125012548585555;125012548585593;125063081353101;128032397059455;128032397062059;128032397072928;128032397073840;128059692104970;128059692104987;129781614286646 order=WL-FF-WST191758226 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   BB-FF-TGK192001144 items=42500012288293 order=BB-FF-TGK192001144 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192085330 items=511200190030507 order=OW-FF-OW7192085330 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5191974174 items=338055403458516 order=HE-FF-TH5191974174 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5192013255 items=338055403458523 order=HE-FF-TH5192013255 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SW-FF-SW5192076396 items=040198682707826 order=SW-FF-SW5192076396 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-MTAFRB66349CC20AE items=093700943649584 order=LN-MT-FRB66349CC20AE :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH192074315 items=158056810792835 order=DG-FF-DWH192074315 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192091311 items=518055266268918 order=OW-FF-OW7192091311 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-MTASE18FE7B7015D8 items=09198605315077 order=LN-MT-SE18FE7B7015D8 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192079724 items=518051594926186 order=OW-FF-OW7192079724 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST192063783 items=129781649803474 order=WL-FF-WST192063783 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192120801 items=511200193245755 order=OW-FF-OW7192120801 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192116621 items=518051594926186 order=OW-FF-OW7192116621 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SC-FF-TGA192171306 items=174260461286481 order=SC-FF-TGA192171306 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH192037242 items=158051200936196;158051200936578;158056810179407 order=DG-FF-DWH192037242 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191491094 items=511200190008391 order=OW-FF-OW7191491094 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191446293 items=158057996162337 order=DG-FF-DWH191446293 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   BB-MTAUKAB2F5615A0F4 items=42500012273084 order=BB-MT-UKAB2F5615A0F4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191470626 items=158056265181024 order=DG-FF-DWH191470626 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192184379 items=518055266606857 order=OW-FF-OW7192184379 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191530323 items=518055266248248 order=OW-FF-OW7191530323 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191558074 items=514894917157836 order=OW-FF-OW7191558074 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-EUE00137816 items=338055403783182 order=HE-EU-00137816 :: none of the 6 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-IMAP26112791714 items=090199690682747 order=LN-IM-P26112791714 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-EUA00053550 items=518051594926179 order=OW-EU-00053550 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191386132 items=158054802769131;158056810798905;158056810799988 order=DG-FF-DWH191386132 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   FE-EUA00120259 items=484070032317434 order=FE-EU-00120259 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   CV-MTAPL44BC256B37F1 items=508054323747083 order=CV-MT-PL44BC256B37F1 :: none of the 4 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920653555-4 items=098053195262847 order=LN-CT-1920653555-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191085579 items=12810009646631 order=WL-FF-WST191085579 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920358535-4 items=098051209057458 order=LN-CT-1920358535-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191582617 items=511200189387735 order=OW-FF-OW7191582617 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   CA-FF-TGC191647910 items=058053173705083 order=CA-FF-TGC191647910 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-FF-P2N191679817 items=585057890803612 order=LN-FF-P2N191679817 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191453666 items=511200190030514 order=OW-FF-OW7191453666 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191491907 items=518055266531258 order=OW-FF-OW7191491907 :: none of the 7 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191491621 items=511200190011322 order=OW-FF-OW7191491621 :: none of the 5 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920687653-4 items=094260461378032 order=LN-CT-1920687653-4 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920921610-4 items=094260461423534 order=LN-CT-1920921610-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920409880-4 items=098059915417689 order=LN-CT-1920409880-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SC-USB00007344 items=174260461423015 order=SC-US-00007344 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SC-EUB01296245 items=174260461408456 order=SC-EU-01296245 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920297155-4 items=094260461360785 order=LN-CT-1920297155-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920630336-4 items=094260461333604 order=LN-CT-1920630336-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   PJ-EUA01023082 items=358059382768680;358059382783164;358059382791428;358059382795488;358059382807969;358059382809505;358059382809642;358059382839090 order=PJ-EU-01023082 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-USA00041321 items=511200193318817 order=OW-US-00041321 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST192137819 items=128051275609643 order=WL-FF-WST192137819 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192134947 items=511200190022304 order=OW-FF-OW7192134947 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192133163 items=511200193317681 order=OW-FF-OW7192133163 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SW-MTAIT9F3108DEFBB1 items=040197073353451 order=SW-MT-IT9F3108DEFBB1 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST192179241 items=128008215169149 order=WL-FF-WST192179241 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7192169890 items=518055266386742 order=OW-FF-OW7192169890 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   BB-EUA00074102 items=42500012061278 order=BB-EU-00074102 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SC-USA00009368 items=174260461257184 order=SC-US-00009368 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191715342 items=511200193247193 order=OW-FF-OW7191715342 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191656115 items=511200190008391;518055266607120 order=OW-FF-OW7191656115 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-EUB00137654 items=338055403580545 order=HE-EU-00137654 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SC-FF-TGA191907494 items=174260461390966 order=SC-FF-TGA191907494 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920829684-4 items=098059915308727 order=LN-CT-1920829684-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920811865-4 items=098059915880773 order=LN-CT-1920811865-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920421996-4 items=094260461302372 order=LN-CT-1920421996-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-EUA00052754 items=514894626351334 order=OW-EU-00052754 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH192148925 items=158057142361560 order=DG-FF-DWH192148925 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191627542 items=128053147781464;128059037131975 order=WL-FF-WST191627542 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191658665 items=511200193316912;511200193339973 order=OW-FF-OW7191658665 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191160455 items=125600413638958 order=WL-FF-WST191160455 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920031724-4 items=097330037446513 order=LN-CT-1920031724-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929063335-4 items=094260461142275 order=LN-CT-1929063335-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SC-FF-TGA191507957 items=174260461324381 order=SC-FF-TGA191507957 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920395626-4 items=090199690528656 order=LN-CT-1920395626-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929956875-4 items=098053195614288 order=LN-CT-1929956875-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191117181 items=158056597048903;158057576989477 order=DG-FF-DWH191117181 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SC-USB00009597 items=174260461331631 order=SC-US-00009597 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   CA-FF-TGC191111280 items=058053173728655 order=CA-FF-TGC191111280 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7190969915 items=518055266619567 order=OW-FF-OW7190969915 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191062899 items=158056262866108 order=DG-FF-DWH191062899 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191108000 items=518721137251173 order=OW-FF-OW7191108000 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7190927322 items=518051594721354 order=OW-FF-OW7190927322 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191086664 items=518051594408149 order=OW-FF-OW7191086664 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7190927345 items=511200190020478 order=OW-FF-OW7190927345 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DJ-FF-LDJ190970740 items=118053682409694 order=DJ-FF-LDJ190970740 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WL-FF-WST191073207 items=121200000144936 order=WL-FF-WST191073207 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7190989181 items=514894626351587 order=OW-FF-OW7190989181 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH190987028 items=158053286386445 order=DG-FF-DWH190987028 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191079893 items=511200190020355 order=OW-FF-OW7191079893 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5191085896 items=338055403541713;338055403541720 order=HE-FF-TH5191085896 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7190988008 items=518051594721354 order=OW-FF-OW7190988008 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191039003 items=514894626352096 order=OW-FF-OW7191039003 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191120476 items=514894626351884 order=OW-FF-OW7191120476 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920161863-4 items=094260461345287 order=LN-CT-1920161863-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920192351-4 items=094260461405806 order=LN-CT-1920192351-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-FF-T3W191792950 items=569010968142521 order=WF-FF-T3W191792950 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-FF-T3W191434649 items=569010352660181;569010968125067 order=WF-FF-T3W191434649 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-IMAP26111639216 items=098050889278849 order=LN-IM-P26111639216 :: none of the 6 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920592748-4 items=098055167661351 order=LN-CT-1920592748-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920442797-4 items=090196036571475 order=LN-CT-1920442797-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTB1929840462-4 items=094260461387997 order=LN-CT-1929840462-4 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTB1929158240-4 items=094260461342781 order=LN-CT-1929158240-4 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920542765-4 items=098055167661351 order=LN-CT-1920542765-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   BB-EUA00073447 items=42196780083705;42196780107661;42196780893618;42196781792323;42196781792866 order=BB-EU-00073447 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   CA-EUC00859181 items=058058614447294 order=CA-EU-00859181 :: none of the 6 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTB1929088062-4 items=094260461193802 order=LN-CT-1929088062-4 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTB1929247586-4 items=091200190021383 order=LN-CT-1929247586-4 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920902394-4 items=094260461405806 order=LN-CT-1920902394-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTB1929518262-4 items=094260461333604 order=LN-CT-1929518262-4 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929171346-4 items=091200193320599 order=LN-CT-1929171346-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   HE-FF-TH5191077354 items=338055403458615;338055403458622 order=HE-FF-TH5191077354 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920212310-4 items=094260461287242 order=LN-CT-1920212310-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1920435036-4 items=098055828332811 order=LN-CT-1920435036-4 :: none of the 3 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191193878 items=158056810157962 order=DG-FF-DWH191193878 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DJ-FF-LDJ191452246 items=118053682346210;118053682346234 order=DJ-FF-LDJ191452246 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   SW-FF-SW5191515971 items=040197073327629 order=SW-FF-SW5191515971 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   DG-FF-DWH191181493 items=158059579705696 order=DG-FF-DWH191181493 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191609005 items=511200193244130 order=OW-FF-OW7191609005 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   OW-FF-OW7191602547 items=511200193340689 order=OW-FF-OW7191602547 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   WF-MKA032805-3118708 items=569009752964548 order=WF-MK-032805-3118708 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929090605-4 items=094260461293212 order=LN-CT-1929090605-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929340614-4 items=090199690527222 order=LN-CT-1929340614-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929949125-4 items=098059915964503 order=LN-CT-1929949125-4 :: none of the 2 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929678113-4 items=094260461277946 order=LN-CT-1929678113-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   CV-USA00044668 items=508059915520709 order=CV-US-00044668 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929850047-4 items=094260461245815 order=LN-CT-1929850047-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929226662-4 items=091200190038879 order=LN-CT-1929226662-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929130824-4 items=094260461342781 order=LN-CT-1929130824-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929713001-4 items=091200190029457 order=LN-CT-1929713001-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929779766-4 items=098055167759768 order=LN-CT-1929779766-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
+[kibo] SKIPPED   LN-CTA1929143761-4 items=098055266529743 order=LN-CT-1929143761-4 :: none of the 1 shipment(s) of the order is BACKORDER, CUSTOMER_CARE, READY
